@@ -24,7 +24,7 @@ auth.authStateReady().then(() => onAuthStateChanged(auth, user => {
       return;
     }
     if (user) {
-      const name = user.displayName || "7STARBOYS সদস্য";
+      const name = user.displayName || (user.email?.toLowerCase() === "sksagorvaibd907@gmail.com" ? "Sk Sagor" : "7STARBOYS সদস্য");
       const nameNode = document.getElementById("member-name");
       const emailNode = document.getElementById("member-email");
       const avatarNode = document.getElementById("member-avatar");
