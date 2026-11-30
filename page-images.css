@@ -1,0 +1,12 @@
+/* 7STARBOYS page-specific image accents */
+.page-photo-art{position:absolute;inset:0 0 0 auto;width:38%;height:100%;overflow:hidden;z-index:0;pointer-events:none;border-radius:inherit}
+.page-photo-art img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;filter:saturate(.9)}
+.page-photo-art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--photo-fade,#173b38) 0%,transparent 82%),linear-gradient(0deg,#102b2b22,#102b2b05)}
+.page-photo-host{position:relative;overflow:hidden}
+.page-photo-host>*:not(.page-photo-art){position:relative;z-index:1}
+.page-photo-host>h1,.page-photo-host>p,.page-photo-host>.eyebrow{max-width:68%}
+.page-photo-banner{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;max-width:1100px;margin:18px auto;padding:18px;border-radius:24px;background:#fff;border:1px solid #e4ebe6;box-shadow:0 10px 28px #163b3210}
+.page-photo-banner img{width:100%;height:160px;object-fit:cover;border-radius:17px}
+.page-photo-banner strong{display:block;font-size:clamp(18px,3vw,25px);color:#173d38}
+.page-photo-banner span{display:block;margin-top:6px;color:#61736e;font-size:14px;line-height:1.65}
+@media(max-width:650px){.page-photo-art{width:48%;opacity:.52}.page-photo-host>h1,.page-photo-host>p,.page-photo-host>.eyebrow{max-width:100%;text-shadow:0 1px 4px #102b2b33}.page-photo-banner{grid-template-columns:1fr;margin:14px;padding:13px}.page-photo-banner img{height:145px;grid-row:1}}
