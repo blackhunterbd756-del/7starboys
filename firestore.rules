@@ -39,7 +39,7 @@ service cloud.firestore {
     }
 
     match /publicProfiles/{uid} {
-      allow read: if isApprovedMember() || isAdmin();
+      allow read: if true;
       allow create: if isAdmin();
       allow update: if isAdmin() ||
         (signedIn() && request.auth.uid == uid &&
