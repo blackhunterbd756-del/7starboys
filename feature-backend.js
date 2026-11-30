@@ -37,7 +37,7 @@ if (form) {
       const fd = new FormData(form);
       const blood = form.dataset.type === "humanity-blood";
       const type = String(form.dataset.type || "community-request");
-      const entries = [...fd.entries()].filter(([key, value]) => !["bloodGroup","district","phone","lastDonation","consent"].includes(key) && String(value).trim());
+      const entries = [...fd.entries()].filter(([key, value]) => !["donorName","bloodGroup","district","phone","lastDonation","consent"].includes(key) && String(value).trim());
       const firstValue = entries.length ? String(entries[0][1]).trim() : "";
       const title = blood ? "রক্তদাতা নিবন্ধন" : String(fd.get("title") || firstValue || type).trim();
       const details = blood ? "স্বেচ্ছায় রক্তদাতা হিসেবে নিবন্ধনের আবেদন।" : entries.map(([key,value]) => key + ": " + String(value).trim()).join("\n");
@@ -56,14 +56,17 @@ if (form) {
       if (contact) payload.contact = contact.slice(0, 120);
 
       if (blood) {
+        const donorName = String(fd.get("donorName") || "").trim();
         const bloodGroup = String(fd.get("bloodGroup") || "").trim();
         const district = String(fd.get("district") || "").trim();
         const phone = String(fd.get("phone") || "").trim();
+        if (!donorName || donorName.length > 80) throw new Error("তোমার নাম লিখো।");
         if (!/^(A|B|AB|O)[+-]$/.test(bloodGroup)) throw new Error("সঠিক রক্তের গ্রুপ বেছে নাও।");
         if (!district || district.length > 80) throw new Error("জেলার নাম লিখো।");
         if (!/^[-+() 0-9]{7,30}$/.test(phone)) throw new Error("সঠিক ফোন নম্বর লিখো।");
         if (fd.get("consent") !== "yes") throw new Error("যোগাযোগের সম্মতি দিতে হবে।");
         payload.donor = {
+          donorName,
           bloodGroup,
           district,
           phone,
@@ -74,7 +77,7 @@ if (form) {
 
       const ref = await addDoc(collection(db, "communitySubmissions"), payload);
       form.reset();
-      status.textContent = "তোমার তথ্য জমা হয়েছে এবং কমিউনিটির জন্য প্রকাশিত হয়েছে। রেফারেন্স: " + ref.id;
+      status.textContent = blood ? "তোমার রক্তদাতার তথ্য জমা হয়েছে। সম্মতি অনুযায়ী অনুমোদিত সদস্যরা তালিকায় দেখতে পারবেন।" : "তোমার তথ্য জমা হয়েছে। রেফারেন্স: " + ref.id;
     } catch (error) {
       console.error("Submission failed:", error);
       status.textContent = error.code === "permission-denied"
