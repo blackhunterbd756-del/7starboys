@@ -227,8 +227,9 @@ service cloud.firestore {
           ? ("donor" in request.resource.data &&
              request.resource.data.donor is map &&
              request.resource.data.donor.keys().hasOnly([
-               "bloodGroup", "district", "phone", "lastDonation", "consentToContact"
+               "donorName", "bloodGroup", "district", "phone", "lastDonation", "consentToContact"
              ]) &&
+             request.resource.data.donor.donorName is string && request.resource.data.donor.donorName.size() > 0 && request.resource.data.donor.donorName.size() <= 80 &&
              request.resource.data.donor.bloodGroup in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] &&
              request.resource.data.donor.district is string &&
              request.resource.data.donor.district.size() > 0 &&
@@ -240,7 +241,7 @@ service cloud.firestore {
           : !("donor" in request.resource.data));
 
       allow get: if signedIn() && (isAdmin() || resource.data.uid == request.auth.uid);
-      allow list: if isAdmin() || (isApprovedMember() && resource.data.status == "approved" && resource.data.type != "humanity-blood");
+      allow list: if isAdmin() || (isApprovedMember() && resource.data.status == "approved");
       allow update: if isAdmin() &&
         request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(["status", "reviewNote", "reviewedBy", "reviewedAt"]) &&
