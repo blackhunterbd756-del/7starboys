@@ -37,7 +37,7 @@ body{min-height:100vh;background:radial-gradient(circle at 15% 30%,#073b5740,tra
 label{display:block;font-size:13px;color:#cbd5e8;margin:16px 0 8px}
 input{width:100%;padding:15px;border:1px solid #34435c;border-radius:10px;outline:none;background:#080e1c;color:white;font-size:15px;transition:.3s}
 input:focus{border-color:var(--cyan);box-shadow:0 0 15px #00e5ff30}
-input::placeholder{color:#758198}
+input::placeholder{color:#758198}\n#forgotPassword{display:block;text-align:right;margin-top:10px;color:var(--cyan);font-size:13px;text-decoration:none;cursor:pointer}#forgotPassword:hover{text-decoration:underline}
 button{width:100%;padding:15px;margin-top:23px;border:0;border-radius:10px;background:linear-gradient(100deg,#00cce8,#00e5ff);color:#061018;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 0 20px #00e5ff35;transition:.3s}
 button:hover{transform:translateY(-3px);box-shadow:0 0 30px #00e5ff80}
 button:disabled{opacity:.65;cursor:not-allowed;transform:none}
@@ -199,7 +199,7 @@ body:has(.login-card) .login-card{animation:none!important;opacity:1!important;v
 <label for="password">পাসওয়ার্ড</label>
 <input id="password" type="password" placeholder="আপনার পাসওয়ার্ড লিখুন" autocomplete="current-password" required>
 
-<button id="loginBtn" type="submit">
+<a id="forgotPassword" href="#">পাসওয়ার্ড ভুলে গেছেন?</a>\n\n<button id="loginBtn" type="submit">
 <span class="spinner"></span>
 <span id="buttonText">LOGIN NOW ↗</span>
 </button>
@@ -247,7 +247,7 @@ const db=getFirestore(app);
 const form=document.getElementById("loginForm");
 const message=document.getElementById("message");
 const button=document.getElementById("loginBtn");
-const buttonText=document.getElementById("buttonText");
+const buttonText=document.getElementById("buttonText");\nconst forgotPassword=document.getElementById("forgotPassword");\n\nforgotPassword.addEventListener("click",async(e)=>{\n e.preventDefault();\n const email=document.getElementById("email").value.trim();\n if(!email){showMessage("আগে আপনার Gmail/ইমেইল লিখুন, তারপর এই লিংকে চাপ দিন।","info");document.getElementById("email").focus();return;}\n forgotPassword.style.pointerEvents="none";\n showMessage("পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হচ্ছে...","info");\n try{await sendPasswordResetEmail(auth,email);showMessage("✓ পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে। Gmail ইনবক্স ও Spam দেখুন।","success");}\n catch(error){let t="রিসেট ইমেইল পাঠানো যায়নি।";if(error.code==="auth/invalid-email")t="ইমেইল ঠিকানাটি সঠিক নয়।";else if(error.code==="auth/user-not-found")t="এই ইমেইলে অ্যাকাউন্ট পাওয়া যায়নি।";else if(error.code==="auth/too-many-requests")t="অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";else if(error.code==="auth/network-request-failed")t="ইন্টারনেট সংযোগ পরীক্ষা করুন।";showMessage(t,"error");}\n finally{forgotPassword.style.pointerEvents="auto";}\n});
 
 function showMessage(text,type){
  message.textContent=text;
