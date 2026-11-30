@@ -1,10 +1,10 @@
-const CACHE_NAME = "7starboys-pwa-v3";
+const CACHE_NAME = "7starboys-pwa-v4";
 const APP_SHELL = ["./", "./index.html", "./app-icon.svg", "./manifest.webmanifest", "./7sb-new.css", "./fun.html", "./learning.html", "./organization.html", "./humanity.html", "./creative.html", "./members.html", "./member.html", "./login.html", "./register.html", "./profile.html", "./admin-panel.html", "./learn.html", "./club-design.css", "./cinematic-royal.css", "./mobile-responsive.css", "./starboys-rebrand.css"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(cache => Promise.all(APP_SHELL.map(url => cache.add(url).catch(error => console.warn("Shell asset skipped:", url, error)))))
       .then(() => self.skipWaiting())
   );
 });
