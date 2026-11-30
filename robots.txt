@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blackhunterbd756-del.github.io/7starboys/sitemap.xml
