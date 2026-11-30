@@ -49,7 +49,7 @@ if (form) {
         type,
         title: title.slice(0, 120),
         details: details.slice(0, 2500),
-        status: "pending",
+        status: "approved",
         createdAt: serverTimestamp()
       };
       const contact = String(fd.get("contact") || "").trim();
@@ -74,7 +74,7 @@ if (form) {
 
       const ref = await addDoc(collection(db, "communitySubmissions"), payload);
       form.reset();
-      status.textContent = "আবেদন জমা হয়েছে। যাচাই না হওয়া পর্যন্ত অপেক্ষমাণ থাকবে। রেফারেন্স: " + ref.id;
+      status.textContent = "তোমার তথ্য জমা হয়েছে এবং কমিউনিটির জন্য প্রকাশিত হয়েছে। রেফারেন্স: " + ref.id;
     } catch (error) {
       console.error("Submission failed:", error);
       status.textContent = error.code === "permission-denied"
