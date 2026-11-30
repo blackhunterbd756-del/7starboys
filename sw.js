@@ -1,4 +1,4 @@
-const CACHE_NAME = "7starboys-pwa-v11";
+const CACHE_NAME = "7starboys-pwa-v12";
 const APP_SHELL = ["./", "./index.html", "./app-icon.svg", "./manifest.webmanifest", "./7sb-new.css", "./fun.html", "./learning.html", "./organization.html", "./humanity.html", "./creative.html", "./members.html", "./member.html", "./login.html", "./register.html", "./profile.html", "./admin-panel.html", "./learn.html", "./club-design.css", "./cinematic-royal.css", "./mobile-responsive.css", "./starboys-rebrand.css"];
 
 self.addEventListener("install", event => {
