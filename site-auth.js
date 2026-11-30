@@ -16,13 +16,15 @@ const db = getFirestore(app);
 const page = location.pathname.split("/").pop() || "index.html";
 const isAdminPage = page === "admin-panel.html" || page === "admin.html";
 const isAuthPage = page === "login.html" || page === "register.html";
+const protectedPages = new Set(["member.html", "profile.html", "admin-panel.html", "admin.html"]);
+const isProtectedPage = protectedPages.has(page);
 
 auth.authStateReady().then(() => onAuthStateChanged(auth, async user => {
-    if (!isAuthPage && !user) {
-      location.replace("./login.html");
+    if (isProtectedPage && !user) {
+      location.replace("./login.html?next=" + encodeURIComponent(page));
       return;
     }
-    if (isAuthPage && user && page === "login.html") {
+    if (isAuthPage && user) {
       location.replace("./member.html");
       return;
     }
