@@ -34,9 +34,9 @@
 .formbox p{color:#edf2ee!important}
 .formbox a{color:#d5f58a}
 
-/* FIX: keep homepage English tagline and Bengali quote visually separated */
-body:has(.hero) .visual{min-height:390px;padding:28px 30px 125px!important;display:flex;flex-direction:column;gap:18px;justify-content:flex-start}
-body:has(.hero) .visual .eyebrow{position:relative;z-index:2;margin-top:4px;max-width:100%;line-height:1.7;letter-spacing:2px}
-body:has(.hero) .visual .quote{position:absolute;left:30px;right:30px;bottom:26px;z-index:2;margin:0;font-size:clamp(20px,2.6vw,27px);line-height:1.65;max-width:90%;overflow-wrap:anywhere}
-body:has(.hero) .visual .hero-photo{z-index:-1;opacity:.38;object-fit:cover;width:100%;height:100%}
-@media(max-width:760px){body:has(.hero) .visual{min-height:280px;padding:24px 22px 110px!important;gap:12px}body:has(.hero) .visual .quote{left:22px;right:22px;bottom:20px;font-size:20px;line-height:1.6}}
+/* Homepage slogan and quote spacing fix v2 */
+.visual{display:flex;flex-direction:column;gap:16px;min-height:400px;padding:28px 30px!important;}
+.visual .eyebrow{position:relative!important;display:block!important;margin:0!important;line-height:1.8!important;letter-spacing:2px!important;z-index:2!important;}
+.visual .quote{position:relative!important;display:block!important;inset:auto!important;margin-top:auto!important;max-width:100%!important;font-size:clamp(20px,2.6vw,27px)!important;line-height:1.6!important;overflow-wrap:anywhere!important;}
+.visual .hero-photo{z-index:-1!important;opacity:.38!important;object-fit:cover;width:100%;height:100%;}
+@media(max-width:760px){.visual{min-height:280px!important;padding:24px 22px!important;gap:14px!important}.visual .quote{font-size:20px!important;line-height:1.6!important;}}
