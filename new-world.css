@@ -28,3 +28,8 @@
 
 .visual .hero-photo{z-index:0;opacity:.48}
 .visual>:not(.hero-photo){position:relative;z-index:1}
+
+.formbox{background-image:linear-gradient(145deg,#17242aeF,#126c66d9),var(--auth-photo);background-size:cover;background-position:center;color:#fff}
+.formbox .eyebrow{color:#d5f58a}
+.formbox p{color:#edf2ee!important}
+.formbox a{color:#d5f58a}
