@@ -1,4 +1,4 @@
-const CACHE_NAME = "7starboys-pwa-v27";
+const CACHE_NAME = "7starboys-pwa-v28";
 const APP_SHELL = ["./","./index.html","./new-world.css","./new-world.js","./firebase-auth.js","./app-icon.svg","./manifest.webmanifest","./home.html","./admin.html","./fun.html","./learning.html","./organization.html","./humanity.html","./creative.html","./members.html","./member.html","./login.html","./register.html","./profile.html","./admin-panel.html","./learn.html"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>Promise.all(APP_SHELL.map(url=>cache.add(url).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("7starboys-pwa-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
