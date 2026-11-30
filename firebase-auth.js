@@ -31,6 +31,8 @@ if (form) form.addEventListener("submit", async (event) => {
       if (message) message.innerHTML = '<div class="notice">নিবন্ধন সফল হয়েছে। তোমার অ্যাকাউন্ট তৈরি হয়েছে।</div>';
     } else {
       await signInWithEmailAndPassword(auth, email, password);
+      await auth.authStateReady();
+      if (!auth.currentUser) throw new Error("লগইন সেশন তৈরি হয়নি। আবার চেষ্টা করো।");
       if (message) message.innerHTML = '<div class="notice">লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে…</div>';
     }
     setTimeout(() => { window.location.replace(new URL("./member.html", window.location.href).href); }, 500);
