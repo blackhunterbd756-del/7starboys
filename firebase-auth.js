@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
   authDomain: "starboys-7539f.firebaseapp.com",
@@ -23,6 +23,8 @@ if (form) form.addEventListener("submit", async (event) => {
   if (message) message.textContent = "";
   if (button) { button.disabled = true; button.textContent = "অপেক্ষা করো…"; }
   try {
+    // Keep the member signed in across page navigation and browser restarts.
+    await setPersistence(auth, browserLocalPersistence);
     if (isRegister) {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       if (name) await updateProfile(credential.user, { displayName: name });
