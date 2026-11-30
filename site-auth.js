@@ -2,7 +2,7 @@ import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebase
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const config = {
-  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
+  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
   authDomain: "starboys-7539f.firebaseapp.com",
   projectId: "starboys-7539f",
   storageBucket: "starboys-7539f.firebasestorage.app",
