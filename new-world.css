@@ -25,3 +25,6 @@
 .visual .hero-photo{position:absolute;inset:0;z-index:-1;opacity:.48}
 .dash-welcome{background-image:linear-gradient(120deg,#163e3af2,#126c66d9 65%,#2b8376c9),var(--dash-photo);background-size:cover;background-position:center}
 @media(max-width:760px){.page-hero{padding:26px 22px;min-height:230px;margin:20px 0}}
+
+.visual .hero-photo{z-index:0;opacity:.48}
+.visual>:not(.hero-photo){position:relative;z-index:1}
