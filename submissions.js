@@ -66,25 +66,25 @@ async function showSubmissions(user) {
     }
 
     status.textContent = "প্রকাশিত তথ্য লোড হচ্ছে…";
+    // Keep the Firestore query simple so this page does not depend on a composite index.
     const q = query(
       collection(db, "communitySubmissions"),
       where("status", "==", "approved"),
-      where("type", "!=", "humanity-blood"),
-      orderBy("type"),
-      orderBy("createdAt", "desc"),
-      limit(100)
+      limit(200)
     );
     const snap = await getDocs(q);
 
-    if (snap.empty) {
+    const docs = snap.docs
+      .map(item => ({ id: item.id, ...item.data() }))
+      .filter(item => item.type !== "humanity-blood")
+      .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
+      .slice(0, 100);
+
+    if (!docs.length) {
       status.textContent = "এখনো কোনো প্রকাশিত তথ্য নেই।";
       list.innerHTML = '<div class="sub-empty">নতুন প্রস্তাব বা লেখা জমা হলে এখানে দেখা যাবে।</div>';
       return;
     }
-
-    const docs = snap.docs
-      .map(item => ({ id: item.id, ...item.data() }))
-      .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
 
     status.textContent = "মোট প্রকাশিত জমা: " + docs.length + "টি";
     list.innerHTML = docs.map(item => (
