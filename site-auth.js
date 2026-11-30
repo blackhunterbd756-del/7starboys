@@ -24,10 +24,11 @@ auth.authStateReady().then(() => onAuthStateChanged(auth, async user => {
       return;
     }
     if (user) {
-      let name = user.displayName || (user.email?.toLowerCase() === "sksagorvaibd907@gmail.com" ? "Sk Sagor" : "7STARBOYS সদস্য");
-      if (!user.displayName && user.email?.toLowerCase() === "sksagorvaibd907@gmail.com") {
-        try { await updateProfile(user, { displayName: "Sk Sagor" }); name = user.displayName || "Sk Sagor"; }
-        catch (error) { console.warn("Could not save member display name:", error); }
+      const isSagor = user.email?.toLowerCase() === "sksagorvaibd907@gmail.com";
+      let name = isSagor ? "Sk Sagor" : (user.displayName || "7STARBOYS সদস্য");
+      if (isSagor && user.displayName !== "Sk Sagor") {
+        try { await updateProfile(user, { displayName: "Sk Sagor" }); name = "Sk Sagor"; }
+        catch (error) { console.warn("Could not save member display name:", error); name = "Sk Sagor"; }
       }
       const nameNode = document.getElementById("member-name");
       const emailNode = document.getElementById("member-email");
