@@ -1,1 +1,71 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="description" content="7STARBOYS Organization — সংগঠন, পরিকল্পনা ও সদস্যদের উদ্যোগ।"><meta name="robots" content="index,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🏛️ Organization | 7STARBOYS</title><link rel="stylesheet" href="7sb-new.css"><style>body{background:#352508;--accent:#eab308}.subhero{padding:65px 7vw 45px;background:radial-gradient(ellipse at top right,#eab30840,transparent 55%),#352508}.subhero h1{font-size:clamp(34px,6vw,58px);color:#eab308;margin:15px 0}.cards{max-width:1200px;margin:auto;padding:25px 6vw 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.cards article{padding:25px;border:1px solid #eab30855;background:#eab30812;border-radius:20px;line-height:1.8}.cards h2{margin-bottom:12px}.cards p{color:#e0e4ee;margin-bottom:15px}.btn{background:#eab308;color:#08101b;border:0;cursor:pointer;margin-top:12px}textarea{width:100%;min-height:110px;border-radius:12px;padding:12px;color:white;background:#101827;border:1px solid #eab30866}footer{text-align:center;padding:25px;color:#b8c4d6}@media(max-width:700px){.nav{display:none}.cards{padding:20px}}</style><style>@media(max-width:700px){header.top{overflow-x:auto;gap:12px;flex-wrap:nowrap;padding:12px}header.top .nav{display:flex!important;position:static!important;flex-direction:row!important;gap:14px!important;overflow-x:auto!important;white-space:nowrap!important;background:transparent!important;padding:8px!important;flex:1;min-width:0}header.top .nav a{font-size:12px}header.top .brand{white-space:nowrap}header.top>a.btn{white-space:nowrap;min-width:auto;width:auto;padding:8px 12px}}</style></head><body><header class="top"><a class="brand" href="index.html">7STAR<b>BOYS</b></a><nav class="nav"><a href="index.html">Home</a><a href="fun.html">Fun</a><a href="learning.html">Learning</a><a href="organization.html">Organization</a><a href="humanity.html">Humanity</a><a href="creative.html">Creative</a><a href="members.html">Members</a><a href="member.html">Dashboard</a><a href="login.html">Login</a></nav><a class="btn ghost" href="index.html">← Home</a></header><section class="subhero"><small style="letter-spacing:3px;color:#eab308">7STARBOYS COMMUNITY</small><h1>একসাথে গড়ি আমাদের সংগঠন</h1><p>পরিকল্পনা, নেতৃত্ব ও টিমওয়ার্ক</p></section><main class="cards"><article><h2>🗓️ কার্যক্রম পরিকল্পনা</h2><p>ইভেন্ট, সভা ও টিমের কাজ পরিকল্পনা করার জায়গা।</p></article><article><h2>🤝 সদস্যদের দায়িত্ব</h2><p>দায়িত্বশীলতা, সহযোগিতা ও যোগাযোগ আমাদের শক্তি।</p></article><article><h2>📋 প্রস্তাব জমা</h2><p>নতুন কার্যক্রমের আইডিয়া নিচের বাক্সে লিখে রাখো।</p><textarea id='idea' placeholder='তোমার পরিকল্পনা লিখো...'></textarea><button class='btn' onclick='saveIdea()'>আইডিয়া কপি করো</button><article><h2>🚀 পরিকল্পনা নোট</h2><p>তোমার উদ্যোগের নাম, লক্ষ্য ও কাজের ধাপ লিখে কপি করে টিমের সঙ্গে শেয়ার করো।</p><textarea id="teamPlan" placeholder="উদ্যোগের নাম • লক্ষ্য • সময় • দায়িত্ব"></textarea><button class="btn" onclick="copyPlan()">পরিকল্পনা কপি</button></article></main><footer>7STARBOYS • একসাথে শিখি, গড়ি, এগিয়ে যাই</footer><script>function copyPlan(){const t=document.getElementById('teamPlan');if(t&&t.value){navigator.clipboard?.writeText(t.value).then(()=>alert('পরিকল্পনা কপি হয়েছে।')).catch(()=>alert('কপি করা যায়নি—লেখাটি নির্বাচন করে কপি করো।'));}else alert('আগে পরিকল্পনা লিখো।')}function saveIdea(){let t=document.getElementById('idea');if(t&&t.value)navigator.clipboard?.writeText(t.value).then(()=>alert('আইডিয়া কপি হয়েছে।'));else alert('আগে আইডিয়া লিখো।')}</script></body></html>
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="7STARBOYS Organization — সংগঠন, পরিকল্পনা ও সদস্যদের উদ্যোগ।">
+<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>🏛️ Organization | 7STARBOYS</title>
+<link rel="stylesheet" href="7sb-new.css?v=4">
+<style>
+body{background:radial-gradient(ellipse at 12% 15%,#30255a55,transparent 45%),radial-gradient(ellipse at 90% 70%,#075b7040,transparent 45%),#0b1020;color:#f8f7ff}
+.org-hero{max-width:1240px;margin:28px auto 22px;padding:clamp(26px,5vw,58px);border:1px solid #ffcf6650;border-radius:28px;background:radial-gradient(ellipse at 90% 10%,#7353a344,transparent 45%),linear-gradient(125deg,#172b49,#101a32 65%,#211936);box-shadow:0 18px 48px #0006}
+.org-hero small{color:#ffcf66;letter-spacing:3px;font:700 12px Outfit,sans-serif}
+.org-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;color:#ffe2a0;margin:15px 0}
+.org-hero p{font-size:clamp(16px,2vw,19px);line-height:1.9;color:#c4cce0}
+.org-cards{max-width:1240px;margin:24px auto 70px;padding:0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.org-card{min-width:0;padding:clamp(22px,3vw,34px);border:1px solid #ffcf6638;border-radius:23px;background:linear-gradient(145deg,#172944,#101a30 75%,#17152e);box-shadow:0 16px 42px #0004;line-height:1.85}
+.org-card h2{font-size:clamp(21px,2.6vw,28px);color:#ffe2a0;margin:0 0 12px}
+.org-card p{font-size:16px;color:#c4cce0;margin:0 0 16px}
+.org-card textarea{display:block;width:100%;min-height:125px;resize:vertical;border-radius:14px;padding:14px;color:#fff;background:#091426;border:1px solid #8195b544;font:inherit}
+.org-card .btn{margin-top:13px;border:0;cursor:pointer}
+.org-wide{grid-column:1/-1}
+.org-footer{text-align:center;padding:28px 18px;color:#aab6ce;border-top:1px solid #ffffff16}
+@media(max-width:700px){
+ header.top{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px;min-height:66px;overflow:visible}
+ header.top .brand{font-size:21px;white-space:nowrap}
+ header.top .hamb{display:block;margin-left:auto;min-width:48px;min-height:46px;background:#17102b;border:1px solid #8c70bb;color:#ffe2a0;border-radius:12px}
+ header.top .nav,header.top .nav.show{display:none;position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:1001;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:10px 16px 16px!important;background:#100b20!important;border:1px solid #624b83;border-top:0;border-radius:0 0 20px 20px;box-shadow:0 18px 38px #000b;overflow-y:auto;max-height:calc(100dvh - 90px)}
+ header.top .nav.show{display:flex!important}
+ header.top .nav a{display:block;width:100%;padding:13px 10px;text-align:center;font-size:14px;border-bottom:1px solid #ffffff14}
+ header.top>a.btn{width:auto;min-width:0;margin-left:auto;padding:9px 14px;white-space:nowrap}
+ .org-hero{margin:18px 12px 16px;padding:27px 22px;border-radius:22px}
+ .org-cards{grid-template-columns:1fr;gap:14px;padding:0 12px;margin:18px auto 48px}
+ .org-card{padding:23px 20px;border-radius:20px}
+ .org-wide{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">7STAR<b>BOYS</b></a>
+<button class="hamb" id="menuToggle" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNav">☰</button>
+<nav class="nav" id="mainNav">
+<a href="index.html">Home</a><a href="fun.html">Fun</a><a href="learning.html">Learning</a><a href="organization.html">Organization</a><a href="humanity.html">Humanity</a><a href="creative.html">Creative</a><a href="members.html">Members</a><a href="member.html">Dashboard</a><a href="login.html">Login</a>
+</nav>
+<a class="btn ghost" href="index.html">← Home</a>
+</header>
+<section class="org-hero">
+<small>7STARBOYS COMMUNITY • PLAN TOGETHER</small>
+<h1>একসাথে গড়ি আমাদের সংগঠন</h1>
+<p>পরিকল্পনা, নেতৃত্ব ও টিমওয়ার্ক—সবার অংশগ্রহণে সুন্দর উদ্যোগ গড়ে তুলি।</p>
+</section>
+<main class="org-cards">
+<article class="org-card"><h2>🗓️ কার্যক্রম পরিকল্পনা</h2><p>ইভেন্ট, সভা ও টিমের কাজ পরিকল্পনা করার জায়গা।</p></article>
+<article class="org-card"><h2>🤝 সদস্যদের দায়িত্ব</h2><p>দায়িত্বশীলতা, সহযোগিতা ও যোগাযোগ আমাদের শক্তি।</p></article>
+<article class="org-card"><h2>📋 প্রস্তাব জমা</h2><p>নতুন কার্যক্রমের আইডিয়া লিখে কপি করে টিমের সঙ্গে শেয়ার করো।</p><textarea id="idea" placeholder="তোমার পরিকল্পনা লিখো..."></textarea><button class="btn primary" type="button" onclick="copyText('idea','আইডিয়া')">আইডিয়া কপি করো</button></article>
+<article class="org-card"><h2>🚀 পরিকল্পনা নোট</h2><p>উদ্যোগের নাম, লক্ষ্য, সময় ও দায়িত্বের ধাপ লিখে রাখো।</p><textarea id="teamPlan" placeholder="উদ্যোগের নাম • লক্ষ্য • সময় • দায়িত্ব"></textarea><button class="btn primary" type="button" onclick="copyText('teamPlan','পরিকল্পনা')">পরিকল্পনা কপি</button></article>
+</main>
+<footer class="org-footer">7STARBOYS • একসাথে শিখি, গড়ি, এগিয়ে যাই</footer>
+<script>
+const toggle=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('show');toggle.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('show');toggle.setAttribute('aria-expanded','false');}));
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target)){nav.classList.remove('show');toggle.setAttribute('aria-expanded','false');}});
+function copyText(id,label){const field=document.getElementById(id);if(!field.value.trim()){alert('আগে '+label+' লিখো।');return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(field.value).then(()=>alert(label+' কপি হয়েছে।')).catch(()=>fallbackCopy(field,label));}else fallbackCopy(field,label);}
+function fallbackCopy(field,label){field.focus();field.select();try{document.execCommand('copy');alert(label+' কপি হয়েছে।');}catch(e){alert('লেখাটি নির্বাচন করে কপি করো।');}}
+</script>
+</body>
+</html>
