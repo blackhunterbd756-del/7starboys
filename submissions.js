@@ -6,6 +6,7 @@ const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app),db=g
 const status=document.getElementById("sub-status"),list=document.getElementById("sub-list");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const names={"organization-committee":"কমিটি","organization-duty":"সদস্যের দায়িত্ব","organization-meeting":"সভা ও সিদ্ধান্ত","organization-attendance":"উপস্থিতি","organization-finance":"আয়-ব্যয়ের প্রশ্ন","organization-story":"কার্যক্রমের গল্প","humanity-education":"শিক্ষাসহায়তা","humanity-relief":"জরুরি ত্রাণ","humanity-environment":"পরিবেশ উদ্যোগ","learning-knowledge":"দৈনিক জ্ঞান","learning-digital":"ডিজিটাল দক্ষতা","learning-habits":"ভালো অভ্যাস","fun-riddle":"ধাঁধা","fun-mission":"সাপ্তাহিক মিশন","fun-quiz":"কুইজ","creative-writing":"লেখালেখি","creative-photo":"ফটোগ্রাফি","creative-idea":"নতুন আইডিয়া","members-new":"নতুন সদস্য","members-volunteer":"স্বেচ্ছাসেবক","profile-bio":"সদস্য পরিচিতি","profile-activity":"অংশগ্রহণ","admin-members":"সদস্য ব্যবস্থাপনা","admin-report":"কার্যক্রম রিপোর্ট","admin-announcement":"ঘোষণা","community-request":"কমিউনিটি প্রস্তাব"};
+await auth.authStateReady();
 onAuthStateChanged(auth,async user=>{
  if(!user){status.textContent="প্রকাশিত জমা দেখতে আগে লগইন করো।";setTimeout(()=>location.href="login.html",1200);return;}
  try{
