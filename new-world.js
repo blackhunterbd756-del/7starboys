@@ -19,3 +19,4 @@ else{html+='<main><section class="'+(key==='home'?'hero':'page-hero')+'"><div><d
 html+='<footer class="footer">© 7STARBOYS • Rise together, make a difference.</footer></div><nav class="mobile-nav">'+nav.slice(0,5).map(n=>'<a href="'+n[1]+'"><span>'+n[2]+'</span>'+n[0]+'</a>').join('')+'</nav>';
 document.getElementById('app').innerHTML=html;const f=document.getElementById('demo-form');if(f)f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').innerHTML='<div class="notice">ফর্মটি যাচাই হয়েছে। লাইভ লগইন/নিবন্ধনের জন্য নিরাপদ ব্যাকএন্ড সংযোগ পরের ধাপে যুক্ত করতে হবে।</div>'});
 })();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
