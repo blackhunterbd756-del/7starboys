@@ -15,6 +15,7 @@ const photos={
 'creative.html':['https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1100&q=82','সৃজনশীলতা ও শিল্প'],
 'feature.html':['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82','কমিউনিটির বিশেষ ফিচার'],
 'submissions.html':['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=82','সদস্যদের প্রস্তাব ও উদ্যোগ'],
+'apply.html':['https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=82','আবেদন ও প্রস্তাব কেন্দ্র'],
 'admin-panel.html':['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82','অ্যাডমিন পরিচালনা'],
 'admin.html':['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82','অ্যাডমিন পরিচালনা'],
 'admin-report.html':['https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=82','কার্যক্রম রিপোর্ট'],
