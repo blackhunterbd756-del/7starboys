@@ -1,7 +1,7 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
+  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
   authDomain: "starboys-7539f.firebaseapp.com",
   projectId: "starboys-7539f",
   storageBucket: "starboys-7539f.firebasestorage.app",
