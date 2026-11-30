@@ -49,7 +49,7 @@ if (form) {
         type,
         title: title.slice(0, 120),
         details: details.slice(0, 2500),
-        status: "approved",
+        status: "pending",
         createdAt: serverTimestamp()
       };
       const contact = String(fd.get("contact") || "").trim();
