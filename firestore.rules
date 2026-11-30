@@ -193,6 +193,11 @@ service cloud.firestore {
       allow read, create, update, delete: if isApprovedMember() && request.auth.uid == uid;
     }
 
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
     // Private submissions: only the owner and administrators can read them.
     match /communitySubmissions/{submissionId} {
       allow create: if signedIn() &&
