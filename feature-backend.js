@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -18,19 +18,17 @@ const form = document.getElementById("draft-form");
 if (form) {
   const status = document.getElementById("draft-status");
   const submit = form.querySelector('[type="submit"]');
-  const currentUser = () => new Promise(resolve => {
-    if (auth.currentUser) return resolve(auth.currentUser);
-    const stop = onAuthStateChanged(auth, user => { stop(); resolve(user); });
-  });
+  if (status) status.textContent = "ফর্ম প্রস্তুত। তথ্য পূরণ করে জমা দাও।";
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
     status.textContent = "নিরাপদে জমা হচ্ছে…";
     submit.disabled = true;
     try {
-      const user = await currentUser();
+      await auth.authStateReady();
+      const user = auth.currentUser;
       if (!user) {
-        status.textContent = "জমা দিতে আগে লগইন করতে হবে। লগইন পেজে নেওয়া হচ্ছে…";
+        if (status) status.textContent = "জমা দিতে আগে লগইন করতে হবে। লগইন পেজে নেওয়া হচ্ছে…";
         location.href = "login.html";
         return;
       }
@@ -77,10 +75,10 @@ if (form) {
 
       const ref = await addDoc(collection(db, "communitySubmissions"), payload);
       form.reset();
-      status.textContent = blood ? "তোমার রক্তদাতার তথ্য জমা হয়েছে। সম্মতি অনুযায়ী অনুমোদিত সদস্যরা তালিকায় দেখতে পারবেন।" : "তোমার তথ্য জমা হয়েছে। রেফারেন্স: " + ref.id;
+      if (status) status.textContent = blood ? "তোমার রক্তদাতার তথ্য জমা হয়েছে। অ্যাডমিন অনুমোদনের পর তালিকায় দেখা যাবে।" : "তোমার তথ্য সফলভাবে জমা হয়েছে। অ্যাডমিন অনুমোদনের পর জমা পেজে দেখা যাবে। রেফারেন্স: " + ref.id;
     } catch (error) {
       console.error("Submission failed:", error);
-      status.textContent = error.code === "permission-denied"
+      if (status) status.textContent = error.code === "permission-denied"
         ? "অনুমতি পাওয়া যায়নি। Firestore Rules আপডেট ও Publish করা হয়েছে কি না যাচাই করতে হবে।"
         : (error.message || "আবেদন জমা দেওয়া যায়নি। আবার চেষ্টা করো।");
     } finally {
