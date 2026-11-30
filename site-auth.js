@@ -13,8 +13,8 @@ const config = {
 const app = getApps().length ? getApp() : initializeApp(config);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const isAdminPage = page === "admin-panel.html" || page === "admin.html";
 const page = location.pathname.split("/").pop() || "index.html";
+const isAdminPage = page === "admin-panel.html" || page === "admin.html";
 const isAuthPage = page === "login.html" || page === "register.html";
 
 auth.authStateReady().then(() => onAuthStateChanged(auth, async user => {
