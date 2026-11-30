@@ -92,7 +92,7 @@ async function showSubmissions(user) {
       '<span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") + '</span>' +
       '<span class="sub-date">' +
       (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleString("bn-BD")) : "তারিখ পাওয়া যায়নি") +
-      '</span></div><h2>' + esc(item.title) + '</h2>' +
+      '</span></div><h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) + '</h2>' +
       '<div class="sub-details">' + esc(item.details) + '</div></article>'
     )).join("");
   } catch (error) {
