@@ -76,7 +76,7 @@ async function showSubmissions() {
     list.innerHTML = docs.map(item => {
       if (item.type === "humanity-blood" && item.donor) {
         const d = item.donor, phone = String(d.phone || "");
-        return '<article class="sub-card blood-card"><div class="sub-card-top"><span class="sub-type">🩸 রক্তদাতা নেটওয়ার্ক</span><span class="sub-date">' +
+        return '<article class="sub-card blood-card" data-submission-type="' + esc(item.type || "humanity-blood") + '"><div class="sub-card-top"><span class="sub-type">🩸 রক্তদাতা নেটওয়ার্ক</span><span class="sub-date">' +
           (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleDateString("bn-BD")) : "") +
           '</span></div><h2>' + esc(d.donorName || "স্বেচ্ছাসেবী রক্তদাতা") + '</h2><p><b>রক্তের গ্রুপ:</b> ' +
           esc(d.bloodGroup) + '　<b>জেলা:</b> ' + esc(d.district) + '</p>' +
@@ -84,7 +84,7 @@ async function showSubmissions() {
           '<a class="blood-call" href="tel:' + esc(phone) + '">☎ ফোন করে যোগাযোগ: ' + esc(phone) + '</a>' +
           '<p class="blood-consent-note">দাতার সম্মতিতে যোগাযোগের তথ্য প্রকাশিত।</p></article>';
       }
-      return '<article class="sub-card"><div class="sub-card-top"><span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") +
+      return '<article class="sub-card" data-submission-type="' + esc(item.type || "") + '"><div class="sub-card-top"><span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") +
         '</span><span class="sub-date">' + (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleString("bn-BD")) : "তারিখ পাওয়া যায়নি") +
         '</span></div><h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) +
         '</h2><div class="sub-details">' + esc(item.details) + '</div></article>';
