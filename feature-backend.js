@@ -3,7 +3,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
+  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
   authDomain: "starboys-7539f.firebaseapp.com",
   projectId: "starboys-7539f",
   storageBucket: "starboys-7539f.firebasestorage.app",
