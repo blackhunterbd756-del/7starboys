@@ -61,7 +61,8 @@ const innerPhotos=[
 ['creative-photo','ফটোগ্রাফি','https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=78'],
 ['members-volunteer','স্বেচ্ছাসেবক','https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=500&q=78'],
 ['organization-meeting','সভা ও সিদ্ধান্ত','https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=78'],
-['organization-committee','কমিটি','https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=78']
+['organization-committee','কমিটি','https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=78'],
+['creative-idea','নতুন আইডিয়া','https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=500&q=78'],
 ['রক্ত','https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=500&q=78'],
 ['শিক্ষা','https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=78'],
 ['ত্রাণ','https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=78'],
