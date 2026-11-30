@@ -99,3 +99,60 @@ card.prepend(img);
 };
 add();addInner();const observer=new MutationObserver(()=>{add();addInner()});observer.observe(document.body,{childList:true,subtree:true});// Keep observing so submissions loaded later by Firebase also receive their matching image.
 })();
+
+// 7STARBOYS theme switch: persistent light/dark mode on every page loading this shared script.
+(()=>{
+  if(window.__7sbThemeReady)return;
+  window.__7sbThemeReady=true;
+  const root=document.documentElement;
+  let saved=null;
+  try{saved=localStorage.getItem('7sb_theme')}catch(_){}
+  const initial=saved==='dark'||saved==='light'?saved:'light';
+  root.dataset.theme=initial;
+  const css=`
+  html[data-theme="dark"]{color-scheme:dark;--ink:#f3f0f8;--muted:#b8b0c5;--paper:#100d18;--line:#393044}
+  html[data-theme="dark"] body{background:#100d18!important;color:#f3f0f8!important}
+  html[data-theme="dark"] .shell,html[data-theme="dark"] .wrap{color:#f3f0f8}
+  html[data-theme="dark"] .top,html[data-theme="dark"] header.top{border-color:#393044!important}
+  html[data-theme="dark"] .brand,html[data-theme="dark"] .top .nav{color:#f3f0f8}
+  html[data-theme="dark"] .tile,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,
+  html[data-theme="dark"] .dash-card,html[data-theme="dark"] .dash-user,
+  html[data-theme="dark"] .dash-note:not(.dark),html[data-theme="dark"] .sub-card,
+  html[data-theme="dark"] .sub-empty,html[data-theme="dark"] .card,
+  html[data-theme="dark"] .note,html[data-theme="dark"] .tile-detail,
+  html[data-theme="dark"] .feature-panel,html[data-theme="dark"] .formbox{
+    background:#211b2b!important;color:#f3f0f8!important;border-color:#40354e!important;box-shadow:0 12px 32px #0005!important}
+  html[data-theme="dark"] .tile p,html[data-theme="dark"] .panel p,
+  html[data-theme="dark"] .stat span,html[data-theme="dark"] .dash-card p,
+  html[data-theme="dark"] .dash-user p,html[data-theme="dark"] .sub-details,
+  html[data-theme="dark"] .sub-date,html[data-theme="dark"] .card p,
+  html[data-theme="dark"] .section-head p,html[data-theme="dark"] .tile-detail p{color:#c1b8cd!important}
+  html[data-theme="dark"] .sub-status{background:#292238!important;color:#e5d9f2!important}
+  html[data-theme="dark"] .blood-card{background:#2a1b25!important;border-color:#70404a!important}
+  html[data-theme="dark"] .ico,html[data-theme="dark"] .tabs button,
+  html[data-theme="dark"] .choices button{background:#30263e!important;color:#f3eaff!important;border-color:#514260!important}
+  html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{
+    background:#17121f!important;color:#f7f2fc!important;border-color:#514260!important}
+  html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#9b91a8!important}
+  html[data-theme="dark"] .mission{background:linear-gradient(135deg,#1d352e,#202b2b)!important}
+  html[data-theme="dark"] .dash-note.dark{background:#0b0811!important;color:#fff!important}
+  html[data-theme="dark"] .tile-detail-close{background:#3a3047!important;color:#fff!important}
+  html[data-theme="dark"] footer,html[data-theme="dark"] .footer{color:#aaa0b4!important;border-color:#393044!important}
+  #sevenstar-theme-toggle{position:fixed;z-index:10000;right:15px;bottom:18px;border:1px solid #a98acb;border-radius:999px;padding:11px 16px;background:#211b2b;color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 8px 28px #0004;cursor:pointer;touch-action:manipulation}
+  html[data-theme="dark"] #sevenstar-theme-toggle{background:#f2d49a;color:#211729;border-color:#f2d49a}
+  @media(max-width:760px){#sevenstar-theme-toggle{bottom:88px;right:12px;padding:10px 13px}}
+  `;
+  const style=document.createElement('style');style.id='sevenstar-theme-styles';style.textContent=css;document.head.append(style);
+  const addButton=()=>{
+    if(document.getElementById('sevenstar-theme-toggle'))return;
+    const btn=document.createElement('button');btn.id='sevenstar-theme-toggle';btn.type='button';
+    const paint=()=>{const dark=root.dataset.theme==='dark';btn.textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';btn.setAttribute('aria-label',dark?'লাইট মোড চালু করুন':'ডার্ক মোড চালু করুন');};
+    btn.addEventListener('click',()=>{
+      const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;
+      try{localStorage.setItem('7sb_theme',next)}catch(_){}
+      paint();
+    });
+    paint();document.body.append(btn);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton,{once:true});else addButton();
+})();
