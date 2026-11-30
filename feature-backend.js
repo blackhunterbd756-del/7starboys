@@ -40,7 +40,7 @@ if (form) {
       const entries = [...fd.entries()].filter(([key, value]) => !["bloodGroup","district","phone","lastDonation","consent"].includes(key) && String(value).trim());
       const firstValue = entries.length ? String(entries[0][1]).trim() : "";
       const title = blood ? "রক্তদাতা নিবন্ধন" : String(fd.get("title") || firstValue || type).trim();
-      const details = blood ? "স্বেচ্ছায় রক্তদাতা হিসেবে নিবন্ধনের আবেদন।" : entries.map(([key,value]) => key + ": " + String(value).trim()).join("\\n");
+      const details = blood ? "স্বেচ্ছায় রক্তদাতা হিসেবে নিবন্ধনের আবেদন।" : entries.map(([key,value]) => key + ": " + String(value).trim()).join("\n");
       if (!title || !details) throw new Error("প্রয়োজনীয় তথ্যগুলো পূরণ করো।");
 
       const payload = {
