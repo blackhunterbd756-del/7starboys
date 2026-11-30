@@ -41,6 +41,16 @@ const copy=document.createElement('div');const title=document.createElement('str
 const img=document.createElement('img');img.src=item[0];img.alt=item[1];img.loading='lazy';img.decoding='async';banner.append(copy,img);root.prepend(banner);
 };
 const innerPhotos=[
+['humanity-blood','রক্ত','https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=500&q=78'],
+['humanity-education','শিক্ষা','https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=78'],
+['humanity-relief','ত্রাণ','https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=78'],
+['humanity-environment','পরিবেশ','https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=500&q=78'],
+['organization-meeting','সভা','https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=78'],
+['organization-committee','কমিটি','https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=78'],
+['organization-finance','হিসাব','https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=78'],
+['fun-quiz','কুইজ','https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=500&q=78'],
+['admin-announcement','ঘোষণা','https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=78'],
+['members-volunteer','স্বেচ্ছাসেবক','https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=500&q=78'],
 ['রক্ত','https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=500&q=78'],
 ['শিক্ষা','https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=78'],
 ['ত্রাণ','https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=78'],
@@ -53,14 +63,15 @@ const innerPhotos=[
 ['স্বেচ্ছাসেবক','https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=500&q=78']
 ];
 const addInner=()=>{
-document.querySelectorAll('.sub-card').forEach(card=>{
+document.querySelectorAll('.sub-card,#admin-list .feature-panel[data-submission-type]').forEach(card=>{
 if(card.querySelector('.sub-card-photo'))return;
+const type=(card.dataset.submissionType||'').trim();
 const label=(card.querySelector('.sub-type')?.textContent||card.textContent||'').trim();
-const match=innerPhotos.find(([key])=>label.includes(key));
+const match=innerPhotos.find(([code,key])=>(type&&code===type)||label.includes(key));
 if(!match)return;
-const img=document.createElement('img');img.className='sub-card-photo';img.src=match[1];img.alt=match[0];img.loading='lazy';img.decoding='async';
+const img=document.createElement('img');img.className='sub-card-photo';img.src=match[2]||match[1];img.alt=match[1]||match[0];img.loading='lazy';img.decoding='async';
 card.prepend(img);
 });
 };
-add();addInner();const observer=new MutationObserver(()=>{add();addInner()});observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000);
+add();addInner();const observer=new MutationObserver(()=>{add();addInner()});observer.observe(document.body,{childList:true,subtree:true});// Keep observing so submissions loaded later by Firebase also receive their matching image.
 })();
