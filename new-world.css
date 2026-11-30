@@ -16,3 +16,12 @@
 .tile-detail p{line-height:1.8;color:#526166;margin:0 0 22px}
 .tile-detail-close{position:absolute;right:14px;top:12px;border:0;background:#edf2ef;border-radius:50%;width:36px;height:36px;font-size:24px;cursor:pointer}
 .tile-detail-ok{border:0;cursor:pointer}
+
+/* Page-specific photography and contrast */
+.page-hero{padding:44px;border-radius:28px;margin:30px 0;min-height:270px;background-image:linear-gradient(90deg,#17242af2,#17242aa6),var(--page-photo);background-size:cover;background-position:center;color:#fff}
+.page-hero .eyebrow{color:#d5f58a}
+.page-hero p{color:#edf2ee}
+.visual{isolation:isolate}
+.visual .hero-photo{position:absolute;inset:0;z-index:-1;opacity:.48}
+.dash-welcome{background-image:linear-gradient(120deg,#163e3af2,#126c66d9 65%,#2b8376c9),var(--dash-photo);background-size:cover;background-position:center}
+@media(max-width:760px){.page-hero{padding:26px 22px;min-height:230px;margin:20px 0}}
