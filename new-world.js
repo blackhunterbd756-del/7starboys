@@ -43,7 +43,7 @@ document.getElementById('app').addEventListener('click',event=>{
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 
-if(key==='home'){
+if((location.pathname.split('/').pop()||'index.html')==='index.html'||location.pathname.split('/').pop()==='home.html'){
  import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async appmod=>{
   const fs=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
   const cfg={apiKey:"AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",authDomain:"starboys-7539f.firebaseapp.com",projectId:"starboys-7539f",storageBucket:"starboys-7539f.firebasestorage.app",messagingSenderId:"542462403066",appId:"1:542462403066:web:a6e204f3402b72cdecc443"};
