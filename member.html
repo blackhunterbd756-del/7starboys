@@ -226,6 +226,42 @@ header.topbar .avatar{width:46px!important;height:46px!important;border:2px soli
 }
 
 </style>
+<style id="dashboard-v2-refresh">
+#dashboard.layout{grid-template-columns:232px minmax(0,1fr) 205px!important;max-width:1540px!important;gap:20px!important}
+#dashboard .sidebar{padding:17px 13px!important;border-radius:24px!important;background:linear-gradient(165deg,#182a4a,#101b32 60%,#17152e)!important;border-color:#b99a604d!important}
+#dashboard .side-profile{padding:12px 0 19px!important}
+#dashboard .side-profile img{width:88px!important;height:88px!important;border:3px solid #f3d28b!important;box-shadow:0 0 0 7px #f3d28b18,0 10px 30px #0006!important}
+#dashboard .side-profile h3{font-size:16px!important;color:#fff0c7!important}
+#dashboard .nav-item{display:flex!important;align-items:center!important;gap:9px!important;min-height:45px!important;margin-top:5px!important;border-radius:13px!important;font-weight:650!important}
+#dashboard .nav-item.active{background:linear-gradient(100deg,#f3ce7b2c,#7be5ed12)!important;border-color:#f3ce7b55!important;color:#ffe7b0!important}
+#dashboard #home .club-hero{min-height:320px!important;border-radius:28px!important;background:radial-gradient(circle at 80% 28%,#9b70db66,transparent 30%),radial-gradient(circle at 15% 100%,#18a6a866,transparent 42%),linear-gradient(125deg,#183c61,#172748 55%,#321d48)!important}
+#dashboard #home .club-hero:before{border-color:#f7d99566!important;box-shadow:0 0 0 24px #f7d9950c,0 0 0 52px #f7d99509,0 0 85px #8b65d455!important}
+#dashboard #home .home-actions{margin-bottom:24px!important}
+#dashboard #home .home-tile{min-height:145px!important;border-color:#9bb6dc40!important;background:linear-gradient(145deg,#1a3558,#111f39 75%,#201a3b)!important}
+#dashboard #home .dashboard-shortcuts{margin:26px 0 36px!important;padding:22px!important;border:1px solid #d9c17b35!important;border-radius:25px!important;background:linear-gradient(145deg,#101e36,#10182b 70%,#1b1730)!important;box-shadow:0 16px 42px #0004!important}
+#dashboard #home .shortcut-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}
+#dashboard #home .shortcut-heading span{font-size:10px;font-weight:900;letter-spacing:.25em;color:#f3ce7b}
+#dashboard #home .shortcut-heading h2{margin-top:7px;font-size:clamp(21px,2.4vw,28px);color:#fff0c7}
+#dashboard #home .shortcut-heading p{font-size:12px;color:#9fb0c8}
+#dashboard #home .shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#dashboard #home .shortcut-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:112px;padding:15px;border:1px solid #ffffff1c;border-radius:17px;color:#f5f7fc;text-align:left;overflow:hidden;transition:transform .18s,border-color .18s}
+#dashboard #home .shortcut-card:after{content:"↗";position:absolute;right:12px;top:10px;font-size:16px;color:#ffffff8a}
+#dashboard #home .shortcut-card:hover{transform:translateY(-3px);border-color:#ffffff66}
+#dashboard #home .shortcut-card span{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#ffffff1b;font-size:20px}
+#dashboard #home .shortcut-card b{font-size:14px}
+#dashboard #home .shortcut-card small{font-size:10px;color:#e2e9f5b8}
+#dashboard #home .tone-violet{background:linear-gradient(135deg,#49356f,#28234b)}
+#dashboard #home .tone-blue{background:linear-gradient(135deg,#244e85,#1b3158)}
+#dashboard #home .tone-cyan{background:linear-gradient(135deg,#176b7a,#164052)}
+#dashboard #home .tone-pink{background:linear-gradient(135deg,#793c6b,#42294f)}
+#dashboard #home .tone-orange{background:linear-gradient(135deg,#87532c,#493326)}
+#dashboard #home .tone-green{background:linear-gradient(135deg,#28664e,#1b3d39)}
+#dashboard #home .tone-gold{background:linear-gradient(135deg,#80652f,#4b4028)}
+#dashboard #home .tone-slate{background:linear-gradient(135deg,#43546d,#27374f)}
+#dashboard .right{border-radius:22px!important}
+@media(max-width:1100px){#dashboard.layout{display:block!important}#dashboard #home .dashboard-shortcuts{padding:17px!important;margin:18px 0 28px!important}#dashboard #home .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboard #home .shortcut-card{min-height:105px!important}}
+@media(max-width:420px){#dashboard #home .shortcut-heading{align-items:start;flex-direction:column}#dashboard #home .shortcut-grid{gap:8px!important}#dashboard #home .shortcut-card{padding:12px!important;min-height:98px!important}}
+</style>
 </head>
 <body>
 
@@ -271,6 +307,19 @@ header.topbar .avatar{width:46px!important;height:46px!important;border:2px soli
   <button class="home-tile" data-view="feed"><span>◈</span><b>কমিউনিটি ওয়াল</b><small>সবার নতুন পোস্ট</small></button>
   <button class="home-tile" data-view="messenger"><span>✉</span><b>বন্ধুদের সাথে কথা</b><small>ব্যক্তিগত মেসেজ</small></button>
  </div>
+ <section class="dashboard-shortcuts" aria-label="দ্রুত প্রবেশ">
+  <div class="shortcut-heading"><div><span>YOUR SPACE</span><h2>তোমার কমিউনিটি</h2></div><p>সব ফিচার এক জায়গায়</p></div>
+  <div class="shortcut-grid">
+   <button class="shortcut-card tone-violet" data-view="stories"><span>◉</span><b>Stories</b><small>২৪ ঘণ্টার মুহূর্ত</small></button>
+   <button class="shortcut-card tone-blue" data-view="friends"><span>♧</span><b>Friends</b><small>বন্ধু ও অনুরোধ</small></button>
+   <button class="shortcut-card tone-cyan" data-view="members"><span>⌕</span><b>Members</b><small>সদস্য খুঁজে নাও</small></button>
+   <button class="shortcut-card tone-pink" data-view="videos"><span>▷</span><b>Short Videos</b><small>ভিডিও দেখো</small></button>
+   <button class="shortcut-card tone-orange" data-view="groups"><span>♧</span><b>Groups</b><small>দলে যুক্ত হও</small></button>
+   <button class="shortcut-card tone-green" data-view="saved"><span>◇</span><b>Saved Posts</b><small>সংরক্ষিত পোস্ট</small></button>
+   <button class="shortcut-card tone-gold" data-view="notifications"><span>♢</span><b>Notifications</b><small>নতুন আপডেট</small></button>
+   <button class="shortcut-card tone-slate" data-view="myProfile"><span>◉</span><b>My Profile</b><small>নিজের প্রোফাইল</small></button>
+  </div>
+ </section>
  <div class="home-feed-heading">
   <div><span>FROM YOUR COMMUNITY</span><h2>সাম্প্রতিক মুহূর্ত</h2></div>
   <button data-view="feed">সব পোস্ট দেখো ↗</button>
