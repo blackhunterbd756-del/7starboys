@@ -1,0 +1,44 @@
+(()=>{'use strict';
+const photos={
+'index.html':['https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=82','বন্ধুত্ব ও কমিউনিটি'],
+'home.html':['https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=82','বন্ধুত্ব ও কমিউনিটি'],
+'fun.html':['https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1100&q=82','খেলা ও আনন্দ'],
+'fun-play.html':['https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=1100&q=82','মজার খেলা ও চ্যালেঞ্জ'],
+'learning.html':['https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1100&q=82','বই ও নতুন জ্ঞান'],
+'learn.html':['https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1100&q=82','বই ও নতুন জ্ঞান'],
+'organization.html':['https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=82','দলগত কাজ ও সংগঠন'],
+'humanity.html':['https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1100&q=82','মানবতা ও স্বেচ্ছাসেবা'],
+'members.html':['https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1100&q=82','সদস্যদের বন্ধন'],
+'member.html':['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=82','সদস্য ড্যাশবোর্ড'],
+'profile.html':['https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=82','নিজের প্রোফাইল'],
+'profile-view.html':['https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82','সদস্য পরিচিতি'],
+'creative.html':['https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1100&q=82','সৃজনশীলতা ও শিল্প'],
+'feature.html':['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82','কমিউনিটির বিশেষ ফিচার'],
+'submissions.html':['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=82','সদস্যদের প্রস্তাব ও উদ্যোগ'],
+'admin-panel.html':['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82','অ্যাডমিন পরিচালনা'],
+'admin.html':['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82','অ্যাডমিন পরিচালনা'],
+'admin-report.html':['https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=82','কার্যক্রম রিপোর্ট'],
+'admin-members.html':['https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=82','সদস্য ব্যবস্থাপনা'],
+'admin-requests.html':['https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=82','আবেদন ও জমা যাচাই'],
+'admin-announcement.html':['https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1100&q=82','ঘোষণা ও খবর'],
+'login.html':['https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=82','সদস্য প্রবেশ'],
+'register.html':['https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1100&q=82','নতুন সদস্যদের স্বাগত']
+};
+const file=location.pathname.split('/').pop()||'index.html', item=photos[file];if(!item)return;
+const add=()=>{
+const selectors=['.hero','.sub-hero','.page-hero','.dash-welcome','.feature-hero'];
+let host=null;for(const s of selectors){host=document.querySelector(s);if(host)break;}
+if(host){
+if(host.querySelector('.hero-photo,.page-photo-art')||host.dataset.pagePhotoDone)return;
+host.classList.add('page-photo-host');host.dataset.pagePhotoDone='1';
+const art=document.createElement('div');art.className='page-photo-art';art.setAttribute('aria-hidden','true');
+const img=document.createElement('img');img.src=item[0];img.alt='';img.loading='lazy';img.decoding='async';art.append(img);host.prepend(art);return;
+}
+if(file==='login.html'||file==='register.html')return;
+const root=document.querySelector('#app,#feature-app,main,.wrap');if(!root||root.querySelector('.page-photo-banner'))return;
+const banner=document.createElement('aside');banner.className='page-photo-banner';
+const copy=document.createElement('div');const title=document.createElement('strong');title.textContent=item[1];const desc=document.createElement('span');desc.textContent='7STARBOYS • RISE · UNITE · SHINE';copy.append(title,desc);
+const img=document.createElement('img');img.src=item[0];img.alt=item[1];img.loading='lazy';img.decoding='async';banner.append(copy,img);root.prepend(banner);
+};
+add();const observer=new MutationObserver(()=>add());observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),12000);
+})();
