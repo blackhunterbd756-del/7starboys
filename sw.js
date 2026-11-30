@@ -1,5 +1,5 @@
-const CACHE_NAME = "7starboys-pwa-v1";
-const APP_SHELL = ["./", "./index.html", "./app-icon.svg"];
+const CACHE_NAME = "7starboys-pwa-v2";
+const APP_SHELL = ["./", "./index.html", "./app-icon.svg", "./manifest.webmanifest", "./7sb-new.css", "./fun.html", "./learning.html", "./organization.html", "./humanity.html", "./creative.html", "./members.html", "./member.html", "./login.html", "./register.html", "./profile.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
