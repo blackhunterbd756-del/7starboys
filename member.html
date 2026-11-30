@@ -263,6 +263,87 @@ header.topbar .avatar{width:46px!important;height:46px!important;border:2px soli
 @media(max-width:420px){#dashboard #home .shortcut-heading{align-items:start;flex-direction:column}#dashboard #home .shortcut-grid{gap:8px!important}#dashboard #home .shortcut-card{padding:12px!important;min-height:98px!important}}
 </style>
 <link rel="stylesheet" href="7starboys-total-redesign.css?v=20261130-1">
+
+<style id="dashboard-complete-redesign-2026">
+/* Dashboard refresh: premium, clearer hierarchy, responsive cards */
+:root{--dash-gold:#f4d28b;--dash-lilac:#b8a1ff;--dash-aqua:#83e7ed;--dash-ink:#081225}
+body[data-page="dashboard"]{background:radial-gradient(ellipse at 12% 0%,#47316a55,transparent 34%),radial-gradient(ellipse at 90% 18%,#087d9250,transparent 31%),linear-gradient(150deg,#070b18,#0c1830 58%,#080e1d)!important}
+body[data-page="dashboard"] .topbar{height:76px!important;padding-inline:clamp(16px,4vw,54px)!important;background:rgba(7,12,26,.96)!important;border-bottom:1px solid #f4d28b55!important;box-shadow:0 12px 35px #0007!important}
+body[data-page="dashboard"] .brand{font-size:clamp(19px,2.5vw,25px)!important;letter-spacing:.2em!important;color:#ffe9b7!important}
+body[data-page="dashboard"] .brand small{letter-spacing:.3em!important;color:#b9c8df!important}
+body[data-page="dashboard"] .top-right{gap:13px!important;color:#f2e9d6!important}
+body[data-page="dashboard"] .top-right .avatar{width:44px!important;height:44px!important;border:2px solid var(--dash-gold)!important;box-shadow:0 0 0 5px #f4d28b20!important}
+body[data-page="dashboard"] #dashboard.layout{max-width:1560px!important;gap:22px!important;padding:24px clamp(12px,2.5vw,34px)!important}
+body[data-page="dashboard"] #dashboard .sidebar{padding:18px 14px!important;border:1px solid #d6bd7b44!important;border-radius:25px!important;background:linear-gradient(160deg,#1b3152,#101b34 65%,#211a3b)!important}
+body[data-page="dashboard"] #dashboard .side-profile{padding:12px 0 20px!important}
+body[data-page="dashboard"] #dashboard .side-profile img{width:92px!important;height:92px!important;border:3px solid var(--dash-gold)!important;box-shadow:0 0 0 7px #f4d28b18,0 12px 28px #0007!important}
+body[data-page="dashboard"] #dashboard .side-profile h3{font-size:17px!important;color:#fff0c9!important}
+body[data-page="dashboard"] #dashboard .nav-item{min-height:46px!important;margin-top:6px!important;padding:12px 14px!important;border:1px solid transparent!important;border-radius:14px!important;font-size:13px!important;font-weight:700!important}
+body[data-page="dashboard"] #dashboard .nav-item.active,body[data-page="dashboard"] #dashboard .nav-item:hover{background:linear-gradient(100deg,#f4d28b28,#b8a1ff18)!important;border-color:#f4d28b55!important;color:#ffe7b0!important}
+body[data-page="dashboard"] #dashboard #home .club-hero{min-height:350px!important;padding:clamp(28px,5vw,58px)!important;border:1px solid #f4d28b77!important;border-radius:30px!important;background:radial-gradient(circle at 83% 24%,#a78bfa66,transparent 29%),radial-gradient(ellipse at 8% 100%,#22d3ee44,transparent 42%),linear-gradient(125deg,#1b3b63,#142341 58%,#302047)!important;box-shadow:0 26px 70px #0008,inset 0 1px #fff2!important}
+body[data-page="dashboard"] #dashboard #home .club-kicker{border-color:#f4d28b77!important;background:#09152b99!important;color:#ffe5a5!important}
+body[data-page="dashboard"] #dashboard #home .club-copy h1{font-size:clamp(32px,5.1vw,59px)!important;line-height:1.32!important;color:#fff1cf!important}
+body[data-page="dashboard"] #dashboard #home .club-copy h1 em{background:linear-gradient(90deg,#ffe7a3,#a8f0f4,#d6c4ff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+body[data-page="dashboard"] #dashboard #home .club-copy p{font-size:clamp(15px,1.7vw,18px)!important;color:#d0d9ea!important}
+body[data-page="dashboard"] #dashboard #home .club-cta{min-height:52px!important;padding:0 24px!important;border-radius:15px!important;background:linear-gradient(110deg,#d7ad5e,#ffe8ae)!important;color:#172039!important;box-shadow:0 12px 28px #d7ad5e35!important}
+body[data-page="dashboard"] #dashboard #home .club-symbol{border-color:#f4d28b88!important;background:radial-gradient(circle,#f4d28b25,#111e39cc 68%)!important;box-shadow:0 0 0 17px #f4d28b10,0 0 75px #a78bfa55!important}
+body[data-page="dashboard"] #dashboard #home .club-symbol span{color:#ffe5a4!important;text-shadow:0 0 30px #f4d28b88!important}
+body[data-page="dashboard"] #dashboard #home .home-actions{gap:14px!important;margin:18px 0 30px!important}
+body[data-page="dashboard"] #dashboard #home .home-tile{min-height:150px!important;padding:22px!important;border:1px solid #a9c6ed44!important;border-radius:22px!important;background:linear-gradient(145deg,#1d3b60,#142440 70%,#211c3d)!important;box-shadow:0 16px 35px #0005,inset 0 1px #fff1!important}
+body[data-page="dashboard"] #dashboard #home .home-tile:hover{border-color:#f4d28b99!important;box-shadow:0 20px 42px #0007,0 0 25px #f4d28b18!important}
+body[data-page="dashboard"] #dashboard #home .home-tile span{color:#ffe2a0!important;font-size:31px!important}
+body[data-page="dashboard"] #dashboard #home .home-tile b{color:#fff0cb!important;font-size:16px!important}
+body[data-page="dashboard"] #dashboard #home .home-tile small{color:#c0cce0!important}
+body[data-page="dashboard"] #dashboard #home .dashboard-shortcuts{padding:24px!important;border:1px solid #b9a1ff44!important;border-radius:25px!important;background:linear-gradient(145deg,#152746,#101a32 70%,#211a3c)!important;box-shadow:0 18px 45px #0005!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-heading span{color:#9cebf0!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-heading h2{color:#fff0ca!important;font-size:clamp(22px,2.6vw,30px)!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-heading p{color:#b5c3d9!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-grid{gap:13px!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-card{min-height:122px!important;padding:17px!important;border:1px solid #ffffff24!important;border-radius:18px!important;box-shadow:inset 0 1px #ffffff12!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-card:hover{transform:translateY(-4px)!important;border-color:#ffe5a077!important;box-shadow:0 15px 28px #0005!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-card b{font-size:14px!important;color:#fff!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-card small{font-size:11px!important;color:#e0e8f5!important}
+body[data-page="dashboard"] #dashboard #home .shortcut-card span{width:35px!important;height:35px!important;border-radius:11px!important;background:#ffffff25!important}
+body[data-page="dashboard"] #dashboard #home .home-feed-heading{margin-top:34px!important;padding-bottom:16px!important;border-bottom:1px solid #f4d28b44!important}
+body[data-page="dashboard"] #dashboard #home .home-feed-heading span{color:#9cebf0!important}
+body[data-page="dashboard"] #dashboard #home .home-feed-heading h2{color:#fff0c9!important}
+body[data-page="dashboard"] #dashboard .panel,body[data-page="dashboard"] #dashboard .post{border-color:#b6c9e333!important;border-radius:21px!important;background:linear-gradient(145deg,#172b49,#101d35 78%,#17172f)!important}
+body[data-page="dashboard"] #dashboard .title{color:#ffe5a5!important;font-size:20px!important}
+body[data-page="dashboard"] #dashboard .field{background:#081426!important;border:1px solid #91a9cb44!important;border-radius:14px!important;color:#fff!important}
+body[data-page="dashboard"] #dashboard .primary{border-radius:14px!important;background:linear-gradient(110deg,#d7ad5e,#ffe8ae)!important;color:#172039!important}
+body[data-page="dashboard"] #dashboard .secondary{border-radius:13px!important;background:#203553!important;border-color:#a8c1e344!important}
+body[data-page="dashboard"] #dashboard .post-actions button{border-radius:13px!important;background:#203553!important;border-color:#a8c1e344!important}
+body[data-page="dashboard"] #dashboard .post-actions button:hover,body[data-page="dashboard"] #dashboard .post-actions button.liked{background:linear-gradient(110deg,#f4d28b,#ffe9b9)!important;color:#172039!important}
+body[data-page="dashboard"] #dashboard .mobile-nav{border:1px solid #f4d28b66!important;border-radius:19px!important;background:rgba(7,13,29,.98)!important;box-shadow:0 14px 42px #000b!important}
+body[data-page="dashboard"] #dashboard .mobile-nav button.active{color:#ffe4a2!important;background:#f4d28b19!important}
+@media(max-width:1100px){
+ body[data-page="dashboard"] #dashboard.layout{display:block!important;padding:14px 12px calc(112px + env(safe-area-inset-bottom))!important}
+ body[data-page="dashboard"] #dashboard.layout>.main{width:100%!important}
+ body[data-page="dashboard"] #dashboard #home .dashboard-shortcuts{padding:18px!important}
+ body[data-page="dashboard"] #dashboard #home .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-page="dashboard"] #dashboard #home .shortcut-card{min-height:108px!important}
+}
+@media(max-width:700px){
+ body[data-page="dashboard"] .topbar{height:66px!important}
+ body[data-page="dashboard"] #dashboard.layout{padding:12px 10px calc(112px + env(safe-area-inset-bottom))!important}
+ body[data-page="dashboard"] #dashboard #home .club-hero{min-height:300px!important;padding:26px 20px!important;border-radius:23px!important}
+ body[data-page="dashboard"] #dashboard #home .club-copy h1{font-size:clamp(29px,8vw,39px)!important}
+ body[data-page="dashboard"] #dashboard #home .club-symbol{width:100px!important;height:100px!important;right:12px!important;bottom:14px!important;top:auto!important;transform:none!important;opacity:.42!important}
+ body[data-page="dashboard"] #dashboard #home .club-symbol span{font-size:38px!important}
+ body[data-page="dashboard"] #dashboard #home .home-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ body[data-page="dashboard"] #dashboard #home .home-tile{min-height:126px!important;padding:13px 10px!important;border-radius:17px!important}
+ body[data-page="dashboard"] #dashboard #home .home-tile b{font-size:12px!important}
+ body[data-page="dashboard"] #dashboard #home .home-tile small{font-size:10px!important}
+ body[data-page="dashboard"] #dashboard #home .shortcut-grid{gap:9px!important}
+ body[data-page="dashboard"] #dashboard #home .shortcut-card{min-height:100px!important;padding:12px!important}
+}
+@media(max-width:360px){
+ body[data-page="dashboard"] #dashboard #home .home-actions{grid-template-columns:1fr!important}
+ body[data-page="dashboard"] #dashboard #home .home-tile{min-height:95px!important}
+ body[data-page="dashboard"] #dashboard #home .club-symbol{display:none!important}
+}
+</style>
+
 </head>
 <body data-page="dashboard">
 
