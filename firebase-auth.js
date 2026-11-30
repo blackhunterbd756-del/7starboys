@@ -1,5 +1,6 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
   authDomain: "starboys-7539f.firebaseapp.com",
@@ -11,6 +12,7 @@ const firebaseConfig = {
 };
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const form = document.getElementById("demo-form");
 if (form) form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -28,7 +30,13 @@ if (form) form.addEventListener("submit", async (event) => {
     if (isRegister) {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       if (name) await updateProfile(credential.user, { displayName: name });
-      if (message) message.innerHTML = '<div class="notice">নিবন্ধন সফল হয়েছে। তোমার অ্যাকাউন্ট তৈরি হয়েছে।</div>';
+      await setDoc(doc(db, "members", credential.user.uid), {
+        name: name || credential.user.displayName || "নতুন সদস্য",
+        email: credential.user.email || email,
+        status: "pending",
+        createdAt: serverTimestamp()
+      }, { merge: true });
+      if (message) message.innerHTML = '<div class="notice">নিবন্ধন সফল হয়েছে। তোমার সদস্য আবেদন অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে।</div>';
     } else {
       await signInWithEmailAndPassword(auth, email, password);
       await auth.authStateReady();
