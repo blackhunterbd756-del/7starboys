@@ -50,6 +50,48 @@ footer{padding-bottom:100px}
 }
 @media(max-width:390px){.layout{padding-left:8px;padding-right:8px}.panel{padding:12px}.welcome{padding:17px 14px}.post{padding:11px}.post-actions button{font-size:10px}.mobile-nav button{font-size:9px}.mobile-nav button span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Premium unified 7STARBOYS social experience */
+:root{--bg:#070b18;--surface:#101b32;--surface2:#172844;--line:rgba(238,199,112,.22);--gold:#f3ce7b;--cyan:#79e4ef}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(111,74,174,.24),transparent 42%),radial-gradient(ellipse at 100% 45%,rgba(25,125,153,.13),transparent 35%),linear-gradient(155deg,#070b18 0%,#0b1427 48%,#080d1c 100%)}
+.topbar{height:72px;background:rgba(7,12,27,.97);border-bottom:1px solid rgba(243,206,123,.28);box-shadow:0 10px 40px #0007}
+.brand{font-size:21px;letter-spacing:.17em;color:#ffe3a1;text-shadow:0 0 22px #e7b85a55}
+.brand small{color:#9daec6}
+.layout{max-width:1460px;gap:22px;padding:24px clamp(12px,2.4vw,30px)}
+.panel{background:linear-gradient(145deg,rgba(24,39,67,.96),rgba(10,19,37,.98));border:1px solid rgba(243,206,123,.19);border-radius:22px;box-shadow:0 18px 48px #0005,inset 0 1px #ffffff0b}
+.welcome{position:relative;overflow:hidden;padding:30px;border-radius:24px;background:radial-gradient(ellipse at 88% 10%,#8b65c444,transparent 38%),radial-gradient(ellipse at 8% 100%,#31b8c522,transparent 42%),linear-gradient(120deg,#1b3154,#101d38 64%,#21183d);border:1px solid #eac77855;box-shadow:0 18px 45px #0005}
+.welcome:after{content:"✦";position:absolute;right:24px;top:12px;font-size:64px;color:#f3ce7b22;text-shadow:0 0 30px #f3ce7b22;pointer-events:none}
+.welcome h2{font-size:clamp(22px,3vw,32px);letter-spacing:.01em;color:#ffe5ae}
+.welcome p,.muted{font-size:13px;line-height:1.9;color:#bdc9dc}
+.title{font-size:20px;color:#ffe2a0;letter-spacing:.02em;margin:8px 0 16px}
+.post{margin-top:17px;padding:clamp(14px,2.2vw,22px);border-radius:23px;background:linear-gradient(145deg,#142744,#0c192e 72%,#11172d);border:1px solid rgba(243,206,123,.2);box-shadow:0 18px 46px #0005,inset 0 1px #ffffff0b;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.post:hover{transform:translateY(-2px);border-color:#f3ce7b66;box-shadow:0 22px 52px #0007,0 0 0 1px #f3ce7b12}
+.post-head img{width:44px;height:44px;border:2px solid #f3ce7b;box-shadow:0 0 0 4px #f3ce7b18}
+.post-name{font-size:14px;color:#fff}
+.post-time{font-size:11px;color:#aebbd0}
+.post-content{font-size:15px;line-height:1.85;color:#f2f4fa}
+.post-media{max-height:620px;border-radius:18px;background:#050a14;border:1px solid #ffffff10;box-shadow:0 12px 32px #0005}
+.post-actions{gap:9px;margin-top:15px}
+.post-actions button{min-height:46px;border-radius:14px;background:linear-gradient(145deg,#1b3150,#111f36);border:1px solid #7890ad35;color:#e7edf8;font-size:13px;transition:all .2s ease}
+.post-actions button:hover,.post-actions button.liked{background:linear-gradient(110deg,#f3ce7b,#ffe8b2);border-color:#ffe5a0;color:#142039}
+.nav-item{padding:12px 14px;border-radius:13px;font-size:14px}
+.nav-item.active,.nav-item:hover{background:linear-gradient(100deg,#f3ce7b20,#79e4ef12);border-color:#f3ce7b40;color:#ffe5a6}
+.field{border-radius:14px;background:#081426;border-color:#7188a633;padding:14px}
+.primary{border-radius:14px;background:linear-gradient(110deg,#d6a84d,#ffe6a6);box-shadow:0 8px 25px #d6a84d25;color:#142039}
+.secondary,.danger{border-radius:13px}
+.story{min-width:108px;border-radius:16px;background:linear-gradient(150deg,#1b3150,#101c33);border-color:#eac77866}
+.mobile-nav{border:1px solid #eac77855;background:rgba(7,13,28,.98);box-shadow:0 12px 40px #000b,0 0 25px #eac77810}
+.mobile-nav button{font-size:11px}
+@media(max-width:700px){
+ .layout{padding:12px 10px calc(100px + env(safe-area-inset-bottom))}
+ .topbar{height:62px}
+ .welcome{padding:22px 18px;border-radius:20px}
+ .post{padding:14px;border-radius:19px}
+ .post-media{max-height:58vh;border-radius:15px}
+ .post-actions button{font-size:11px;min-height:43px}
+}
+@media(prefers-reduced-motion:reduce){.post,.post-actions button{transition:none}}
+
 </style>
     <link rel="stylesheet" href="club-design.css?v=20261117-purplegold3">
     <link rel="stylesheet" href="cinematic-royal.css?v=20261117-3Droyal6">
