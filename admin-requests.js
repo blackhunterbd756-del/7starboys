@@ -78,23 +78,26 @@ list.addEventListener("click", async event => {
   try {
     const original = await getDoc(doc(db, "communitySubmissions", button.dataset.id));
     const originalData = original.data();
+    if (originalData?.type === "admin-announcement" && button.dataset.status === "approved") {
+      // Publish first so the homepage document exists before marking the submission approved.
+      await setDoc(doc(db, "announcements", button.dataset.id), {
+        title: originalData.title, details: originalData.details, publishedAt: serverTimestamp()
+      });
+    }
     await updateDoc(doc(db, "communitySubmissions", button.dataset.id), {
       status: button.dataset.status,
       reviewNote: "",
       reviewedBy: currentUser.uid,
       reviewedAt: serverTimestamp()
     });
-    if (originalData?.type === "admin-announcement") {
-      const publicRef = doc(db, "announcements", button.dataset.id);
-      if (button.dataset.status === "approved") {
-        await setDoc(publicRef, { title: originalData.title, details: originalData.details, publishedAt: serverTimestamp() });
-      } else { await deleteDoc(publicRef); }
+    if (originalData?.type === "admin-announcement" && button.dataset.status === "rejected") {
+      await deleteDoc(doc(db, "announcements", button.dataset.id));
     }
     await load();
   } catch (error) {
     status.textContent = error.code === "permission-denied"
       ? "অনুমতি নেই। অ্যাডমিন Rules যাচাই করো।"
-      : "আবেদনের অবস্থা বদলানো যায়নি।";
+      : "অনুমোদন/প্রকাশ ব্যর্থ: " + (error.message || "আবার চেষ্টা করো।");
     button.disabled = false;
   }
 });
