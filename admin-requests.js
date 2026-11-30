@@ -57,7 +57,7 @@ async function load() {
       const donor = x.donor ? '<p><b>রক্তের গ্রুপ:</b> ' + esc(x.donor.bloodGroup) +
         ' · <b>জেলা:</b> ' + esc(x.donor.district) +
         ' · <b>ফোন:</b> ' + esc(x.donor.phone) + '</p>' : "";
-      return '<article class="feature-panel" style="margin:14px 0">' +
+      return '<article class="feature-panel" data-submission-type="' + esc(x.type || '') + '" style="margin:14px 0">' +
         '<h2>' + esc(x.title) + '</h2><p><b>ধরন:</b> ' + esc(x.type) + '</p>' +
         '<p>' + esc(x.details) + '</p>' + donor +
         '<p><b>ইমেইল:</b> ' + esc(x.email || "নেই") + '</p>' +
