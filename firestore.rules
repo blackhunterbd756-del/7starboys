@@ -240,7 +240,7 @@ service cloud.firestore {
           : !("donor" in request.resource.data));
 
       allow get: if signedIn() && (isAdmin() || resource.data.uid == request.auth.uid);
-      allow list: if isApprovedMember() || isAdmin();
+      allow list: if isAdmin() || (isApprovedMember() && resource.data.status == "approved" && resource.data.type != "humanity-blood");
       allow update: if isAdmin() &&
         request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(["status", "reviewNote", "reviewedBy", "reviewedAt"]) &&
