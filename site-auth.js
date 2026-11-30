@@ -14,7 +14,7 @@ const auth = getAuth(app);
 const page = location.pathname.split("/").pop() || "index.html";
 const isAuthPage = page === "login.html" || page === "register.html";
 
-onAuthStateChanged(auth, user => {
+auth.authStateReady().then(() => onAuthStateChanged(auth, user => {
     if (!isAuthPage && !user) {
       location.replace("./login.html");
       return;
@@ -32,7 +32,7 @@ onAuthStateChanged(auth, user => {
       if (emailNode) emailNode.textContent = user.email || "";
       if (avatarNode) avatarNode.textContent = (name.trim()[0] || "7").toUpperCase();
     }
-});
+}));
 
 document.getElementById("member-logout")?.addEventListener("click", async () => {
   const button = document.getElementById("member-logout");
