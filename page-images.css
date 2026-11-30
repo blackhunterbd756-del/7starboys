@@ -10,3 +10,7 @@
 .page-photo-banner strong{display:block;font-size:clamp(18px,3vw,25px);color:#173d38}
 .page-photo-banner span{display:block;margin-top:6px;color:#61736e;font-size:14px;line-height:1.65}
 @media(max-width:650px){.page-photo-art{width:48%;opacity:.52}.page-photo-host>h1,.page-photo-host>p,.page-photo-host>.eyebrow{max-width:100%;text-shadow:0 1px 4px #102b2b33}.page-photo-banner{grid-template-columns:1fr;margin:14px;padding:13px}.page-photo-banner img{height:145px;grid-row:1}}
+
+/* Contextual thumbnails inside published submission cards */
+.sub-card-photo{display:block;width:100%;height:145px;object-fit:cover;border-radius:14px;margin:0 0 14px}
+@media(max-width:600px){.sub-card-photo{height:125px}}
