@@ -1,6 +1,5 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, query, where, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, query, where, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const config = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
@@ -12,7 +11,6 @@ const config = {
 };
 
 const app = getApps().length ? getApp() : initializeApp(config);
-const auth = getAuth(app);
 const db = getFirestore(app);
 const status = document.getElementById("sub-status");
 const list = document.getElementById("sub-list");
@@ -51,21 +49,8 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[char]));
 
-async function showSubmissions(user) {
+async function showSubmissions() {
   try {
-    const memberRef = doc(db, "members", user.uid);
-    const adminRef = doc(db, "admins", user.uid);
-    const [memberSnap, adminSnap] = await Promise.all([
-      getDoc(memberRef),
-      getDoc(adminRef)
-    ]);
-
-    const approved = memberSnap.exists() && memberSnap.data().status === "approved";
-    if (!adminSnap.exists() && !approved) {
-      status.textContent = "তুমি লগইন করেছ, তবে প্রকাশিত জমা দেখতে সদস্য অনুমোদন প্রয়োজন।";
-      return;
-    }
-
     status.textContent = "প্রকাশিত তথ্য লোড হচ্ছে…";
     // Keep the Firestore query simple so this page does not depend on a composite index.
     const q = query(
@@ -112,12 +97,4 @@ async function showSubmissions(user) {
   }
 }
 
-// Wait for Firebase's actual auth-state event; do not redirect away from this page.
-onAuthStateChanged(auth, user => {
-  if (!user) {
-    status.innerHTML = 'প্রকাশিত জমা দেখতে আগে লগইন করো। <a href="./login.html?next=submissions.html">এখানে লগইন করো</a>';
-    return;
-  }
-  status.textContent = "লগইন যাচাই হচ্ছে…";
-  showSubmissions(user);
-});
+showSubmissions();
