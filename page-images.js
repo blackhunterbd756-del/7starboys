@@ -29,7 +29,7 @@ const add=()=>{
 const selectors=['.hero','.sub-hero','.page-hero','.dash-welcome','.feature-hero'];
 let host=null;for(const s of selectors){host=document.querySelector(s);if(host)break;}
 if(host){
-if(host.querySelector('.hero-photo,.page-photo-art')||host.dataset.pagePhotoDone)return;
+if(host.querySelector('.hero-photo,.feature-photo,.page-photo-art')||host.dataset.pagePhotoDone)return;
 host.classList.add('page-photo-host');host.dataset.pagePhotoDone='1';
 const art=document.createElement('div');art.className='page-photo-art';art.setAttribute('aria-hidden','true');
 const img=document.createElement('img');img.src=item[0];img.alt='';img.loading='lazy';img.decoding='async';art.append(img);host.prepend(art);return;
@@ -40,5 +40,27 @@ const banner=document.createElement('aside');banner.className='page-photo-banner
 const copy=document.createElement('div');const title=document.createElement('strong');title.textContent=item[1];const desc=document.createElement('span');desc.textContent='7STARBOYS • RISE · UNITE · SHINE';copy.append(title,desc);
 const img=document.createElement('img');img.src=item[0];img.alt=item[1];img.loading='lazy';img.decoding='async';banner.append(copy,img);root.prepend(banner);
 };
-add();const observer=new MutationObserver(()=>add());observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),12000);
+const innerPhotos=[
+['রক্ত','https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=500&q=78'],
+['শিক্ষা','https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=78'],
+['ত্রাণ','https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=78'],
+['পরিবেশ','https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=500&q=78'],
+['সভা','https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=78'],
+['কমিটি','https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=78'],
+['হিসাব','https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=78'],
+['কুইজ','https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=500&q=78'],
+['ঘোষণা','https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=78'],
+['স্বেচ্ছাসেবক','https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=500&q=78']
+];
+const addInner=()=>{
+document.querySelectorAll('.sub-card').forEach(card=>{
+if(card.querySelector('.sub-card-photo'))return;
+const label=(card.querySelector('.sub-type')?.textContent||card.textContent||'').trim();
+const match=innerPhotos.find(([key])=>label.includes(key));
+if(!match)return;
+const img=document.createElement('img');img.className='sub-card-photo';img.src=match[1];img.alt=match[0];img.loading='lazy';img.decoding='async';
+card.prepend(img);
+});
+};
+add();addInner();const observer=new MutationObserver(()=>{add();addInner()});observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000);
 })();
