@@ -1,0 +1,49 @@
+/* 7STARBOYS — unified premium redesign */
+:root{
+ --sb-bg:#090817;--sb-surface:#141329;--sb-surface-2:#1c1a38;
+ --sb-ink:#f7f4ff;--sb-muted:#b9b2d1;--sb-violet:#9a78ff;
+ --sb-pink:#ff70bd;--sb-gold:#f5d58a;--sb-line:rgba(210,194,255,.16);
+ --sb-shadow:0 22px 70px rgba(0,0,0,.32);
+ --sb-radius:22px;
+}
+html{scroll-behavior:smooth}
+body[data-page]{color:var(--sb-ink)!important;background:
+ radial-gradient(ellipse at 8% 0%,rgba(129,85,255,.19),transparent 35%),
+ radial-gradient(ellipse at 92% 92%,rgba(255,92,181,.10),transparent 32%),
+ linear-gradient(145deg,#090817,#111027 55%,#090817)!important;
+ font-family:Inter,"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body[data-page]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:38px 38px}
+body[data-page] a{transition:color .2s,background .2s,border-color .2s,transform .2s}
+body[data-page] header,body[data-page] .topbar,body[data-page] .site-head,body[data-page] .top,body[data-page] nav{
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body[data-page] button,body[data-page] .btn,body[data-page] a.button,body[data-page] input[type=submit]{
+ border-radius:13px;transition:transform .2s,box-shadow .2s,filter .2s}
+body[data-page] button:hover,body[data-page] .btn:hover,body[data-page] a.button:hover,body[data-page] input[type=submit]:hover{transform:translateY(-2px);filter:brightness(1.08)}
+body[data-page] :focus-visible{outline:2px solid var(--sb-gold)!important;outline-offset:3px}
+body[data-page] input,body[data-page] textarea,body[data-page] select{
+ border-radius:12px;max-width:100%}
+body[data-page] img{max-width:100%}
+body[data-page] .card,body[data-page] .panel,body[data-page] .box,body[data-page] .zone-card,body[data-page] .feature-card,body[data-page] .content-card{
+ border-color:var(--sb-line)}
+body[data-page] .brand,body[data-page] .logo,body[data-page] .logo-text{
+ color:var(--sb-gold)}
+body[data-page] .site-head{background:rgba(12,10,29,.88)!important;border-bottom:1px solid var(--sb-line)!important}
+body[data-page] .site-nav a{color:var(--sb-muted)}
+body[data-page] .site-nav a:hover{color:var(--sb-gold)}
+body[data-page] .hero-new,body[data-page] .hero,body[data-page] .hero-section{
+ border:1px solid var(--sb-line);box-shadow:var(--sb-shadow)}
+body[data-page] .hero-new h1,body[data-page] .hero h1,body[data-page] h1{
+ text-wrap:balance}
+body[data-page] .menu-toggle{color:var(--sb-ink);background:var(--sb-surface);border:1px solid var(--sb-line)}
+body[data-page] .mobile-nav{backdrop-filter:blur(18px)}
+@media(max-width:760px){
+ body[data-page]{overflow-x:hidden}
+ body[data-page] .site-head{height:66px;padding-inline:16px}
+ body[data-page] .site-nav{gap:10px}
+ body[data-page] .home-wrap{padding-inline:15px}
+ body[data-page] .hero-new{grid-template-columns:1fr;min-height:0;gap:20px}
+ body[data-page] button,body[data-page] .btn{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page] *,body[data-page] *::before,body[data-page] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
