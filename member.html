@@ -92,6 +92,16 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(111,74,174,.24),transpa
 }
 @media(prefers-reduced-motion:reduce){.post,.post-actions button{transition:none}}
 
+
+/* Complete mobile navigation: every dashboard section is reachable */
+.more-menu{display:none}
+@media(max-width:1100px){
+ .more-menu.open{position:fixed;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:120;padding:14px;border:1px solid #eac77877;border-radius:20px;background:rgba(8,14,30,.99);box-shadow:0 20px 60px #000d;backdrop-filter:none}
+ .more-menu button{min-width:0;min-height:48px;padding:10px 8px;border-radius:12px;border:1px solid #ffffff20;background:linear-gradient(145deg,#1b3150,#101c33);color:#f7f2e8;font-size:12px;text-align:left}
+ .more-menu button.hidden{display:none!important}
+ body:has(#dashboard.hidden) .mobile-nav{display:none!important}
+}
+
 </style>
     <link rel="stylesheet" href="club-design.css?v=20261117-purplegold3">
     <link rel="stylesheet" href="cinematic-royal.css?v=20261117-3Droyal6">
@@ -236,8 +246,18 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(111,74,174,.24),transpa
 <button data-view="messenger"><span>💬</span>Chat</button>
 <button data-view="friends"><span>🤝</span>Friends</button>
 <button data-view="members"><span>🔎</span>Search</button>
-<button data-view="settings"><span>⚙️</span>More</button>
+<button type="button" id="moreToggle" aria-expanded="false" aria-controls="moreMenu"><span>☰</span>More</button>
 </nav>
+
+<div class="more-menu" id="moreMenu" aria-label="আরও অপশন">
+ <button type="button" data-view="notifications">🔔 Notifications</button>
+ <button type="button" data-view="stories">⭕ Stories</button>
+ <button type="button" data-view="videos">🎬 Short Videos</button>
+ <button type="button" data-view="groups">👥 Groups</button>
+ <button type="button" data-view="saved">🔖 Saved Posts</button>
+ <button type="button" data-view="settings">⚙️ Settings & Privacy</button>
+ <button type="button" data-view="admin" id="moreAdminLink" class="hidden">🛡️ Admin Panel</button>
+</div>
 <footer>© 2026 7STARBOYS | OFFICIAL COMMUNITY</footer>
 
 <script type="module">
@@ -270,6 +290,7 @@ function hideError(){$("authError").style.display="none"}
 function showView(id){
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));
  document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===id));
+ moreMenu?.classList.remove("open");moreToggle?.setAttribute("aria-expanded","false");
  if(id==="messenger")loadMembers();
  if(id==="friends")loadFriends();
  if(id==="notifications")loadNotifications();
@@ -281,6 +302,20 @@ function showView(id){
 }
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>showView(b.dataset.jump));
+const moreToggle=$("moreToggle"),moreMenu=$("moreMenu");
+moreToggle.onclick=()=>{
+ const open=moreMenu.classList.toggle("open");
+ moreToggle.setAttribute("aria-expanded",String(open));
+};
+moreMenu.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
+ moreMenu.classList.remove("open");
+ moreToggle.setAttribute("aria-expanded","false");
+}));
+document.addEventListener("click",e=>{
+ if(moreMenu.classList.contains("open")&&!moreMenu.contains(e.target)&&!moreToggle.contains(e.target)){
+  moreMenu.classList.remove("open");moreToggle.setAttribute("aria-expanded","false");
+ }
+});
 
 async function uploadFile(file){
  if(!file)throw Error("ফাইল নির্বাচন করুন");
@@ -678,7 +713,7 @@ onAuthStateChanged(auth,async user=>{
   try{
    const a=await getDoc(doc(db,"admins",user.uid));
    $("adminNav").classList.toggle("hidden",!a.exists());
-   $("adminMoreNav").classList.toggle("hidden",!a.exists());
+   $("adminMoreNav").classList.toggle("hidden",!a.exists());$("moreAdminLink").classList.toggle("hidden",!a.exists());
   }catch(e){console.warn(e)}
  }catch(e){
   $("dashboard").classList.add("hidden");
