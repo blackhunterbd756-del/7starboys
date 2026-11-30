@@ -1,37 +1,9 @@
-name: Deploy 7STARBOYS Firebase Functions
+name: Cloud Functions deployment (disabled - free Spark plan)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "functions/**"
-      - "firebase.json"
-      - ".github/workflows/firebase-functions.yml"
 jobs:
-  deploy:
+  notice:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Check deployment credential
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_STARBOYS_7539F }}
-        run: |
-          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
-            echo "GitHub Actions secret FIREBASE_SERVICE_ACCOUNT_STARBOYS_7539F is missing or empty. Add the service-account JSON in repository Settings > Secrets and variables > Actions."
-            exit 1
-          fi
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_STARBOYS_7539F }}
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Install Firebase CLI
-        run: npm install --global firebase-tools
-      - name: Install function dependencies
-        run: npm install --prefix functions
-      - name: Deploy Cloud Functions
-        run: firebase deploy --only functions:communityApi --project starboys-7539f --non-interactive
+      - name: Explain deployment is intentionally disabled
+        run: echo "Cloud Functions deployment is disabled. This website now uses Firebase client SDK and Firestore Security Rules for submissions; no billing account is required for this path."
