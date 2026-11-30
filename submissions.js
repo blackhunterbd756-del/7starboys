@@ -24,6 +24,7 @@ const names = {
   "organization-attendance":"উপস্থিতি",
   "organization-finance":"আয়-ব্যয়ের প্রশ্ন",
   "organization-story":"কার্যক্রমের গল্প",
+  "humanity-blood":"রক্তদাতা নেটওয়ার্ক",
   "humanity-education":"শিক্ষাসহায়তা",
   "humanity-relief":"জরুরি ত্রাণ",
   "humanity-environment":"পরিবেশ উদ্যোগ",
@@ -76,7 +77,7 @@ async function showSubmissions(user) {
 
     const docs = snap.docs
       .map(item => ({ id: item.id, ...item.data() }))
-      .filter(item => item.type !== "humanity-blood")
+      
       .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
       .slice(0, 100);
 
@@ -86,15 +87,23 @@ async function showSubmissions(user) {
       return;
     }
 
-    status.textContent = "মোট প্রকাশিত জমা: " + docs.length + "টি";
-    list.innerHTML = docs.map(item => (
-      '<article class="sub-card"><div class="sub-card-top">' +
-      '<span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") + '</span>' +
-      '<span class="sub-date">' +
-      (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleString("bn-BD")) : "তারিখ পাওয়া যায়নি") +
-      '</span></div><h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) + '</h2>' +
-      '<div class="sub-details">' + esc(item.details) + '</div></article>'
-    )).join("");
+    status.textContent = "মোট প্রকাশিত তথ্য: " + docs.length + "টি";
+    list.innerHTML = docs.map(item => {
+      if (item.type === "humanity-blood" && item.donor) {
+        const d = item.donor, phone = String(d.phone || "");
+        return '<article class="sub-card blood-card"><div class="sub-card-top"><span class="sub-type">🩸 রক্তদাতা নেটওয়ার্ক</span><span class="sub-date">' +
+          (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleDateString("bn-BD")) : "") +
+          '</span></div><h2>' + esc(d.donorName || "স্বেচ্ছাসেবী রক্তদাতা") + '</h2><p><b>রক্তের গ্রুপ:</b> ' +
+          esc(d.bloodGroup) + '　<b>জেলা:</b> ' + esc(d.district) + '</p>' +
+          (d.lastDonation ? '<p><b>সর্বশেষ দান:</b> ' + esc(d.lastDonation) + '</p>' : '') +
+          '<a class="blood-call" href="tel:' + esc(phone) + '">☎ ফোন করে যোগাযোগ: ' + esc(phone) + '</a>' +
+          '<p class="blood-consent-note">দাতার সম্মতিতে যোগাযোগের তথ্য প্রকাশিত।</p></article>';
+      }
+      return '<article class="sub-card"><div class="sub-card-top"><span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") +
+        '</span><span class="sub-date">' + (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleString("bn-BD")) : "তারিখ পাওয়া যায়নি") +
+        '</span></div><h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) +
+        '</h2><div class="sub-details">' + esc(item.details) + '</div></article>';
+    }).join("");
   } catch (error) {
     console.error("Submissions load failed:", error);
     status.textContent = error.code === "permission-denied"
