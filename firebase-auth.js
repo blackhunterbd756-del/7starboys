@@ -43,7 +43,7 @@ if (form) form.addEventListener("submit", async (event) => {
       if (!auth.currentUser) throw new Error("লগইন সেশন তৈরি হয়নি। আবার চেষ্টা করো।");
       if (message) message.innerHTML = '<div class="notice">লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে…</div>';
     }
-    setTimeout(() => { const requested = new URLSearchParams(window.location.search).get("next"); const safeNext = requested === "submissions.html" ? "./submissions.html" : "./member.html"; window.location.replace(new URL(safeNext, window.location.href).href); }, 500);
+    setTimeout(() => { const requested = new URLSearchParams(window.location.search).get("next"); const safeNext = ["member.html", "profile.html", "submissions.html"].includes(requested) ? "./" + requested : "./member.html"; window.location.replace(new URL(safeNext, window.location.href).href); }, 500);
   } catch (error) {
     const messages = {
       "auth/invalid-email": "সঠিক ইমেইল ঠিকানা লিখো।",
