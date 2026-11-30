@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const config = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
@@ -14,9 +14,7 @@ const auth = getAuth(app);
 const page = location.pathname.split("/").pop() || "index.html";
 const isAuthPage = page === "login.html" || page === "register.html";
 
-try {
-  await setPersistence(auth, browserLocalPersistence);
-  onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, user => {
     if (!isAuthPage && !user) {
       location.replace("./login.html");
       return;
@@ -34,11 +32,7 @@ try {
       if (emailNode) emailNode.textContent = user.email || "";
       if (avatarNode) avatarNode.textContent = (name.trim()[0] || "7").toUpperCase();
     }
-  });
-} catch (error) {
-  console.error("7STARBOYS authentication check failed:", error);
-  if (!isAuthPage) location.replace("./login.html");
-}
+});
 
 document.getElementById("member-logout")?.addEventListener("click", async () => {
   const button = document.getElementById("member-logout");
