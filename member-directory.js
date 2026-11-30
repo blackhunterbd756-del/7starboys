@@ -1,0 +1,15 @@
+import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getFirestore,collection,getDocs}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const config={apiKey:"AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",authDomain:"starboys-7539f.firebaseapp.com",projectId:"starboys-7539f",storageBucket:"starboys-7539f.firebasestorage.app",messagingSenderId:"542462403066",appId:"1:542462403066:web:a6e204f3402b72cdecc443"};
+const app=getApps().length?getApp():initializeApp(config),db=getFirestore(app);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mount=async()=>{const root=document.getElementById("app");if(!root||document.getElementById("public-member-directory"))return;
+const section=document.createElement("section");section.id="public-member-directory";section.style.cssText="max-width:1120px;margin:28px auto 90px;padding:0 18px";
+section.innerHTML='<div style="border-radius:24px;padding:24px;background:#edf5ef"><div style="font-size:11px;letter-spacing:.15em;font-weight:800;color:#27745d">THE PEOPLE</div><h2 style="margin:8px 0;color:#173334">আমাদের সদস্যরা</h2><p id="directory-status" style="color:#637a78">সদস্যদের পরিচিতি লোড হচ্ছে…</p><div id="directory-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div></div>';
+root.appendChild(section);const status=section.querySelector("#directory-status"),list=section.querySelector("#directory-list");
+try{const snap=await getDocs(collection(db,"publicProfiles"));const people=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||"","bn"));
+if(!people.length){status.textContent="এখনো কোনো সদস্য পরিচিতি প্রকাশিত হয়নি।";return}
+status.textContent="মোট সদস্য পরিচিতি: "+people.length+" জন";
+list.innerHTML=people.map(p=>{const photo=typeof p.photoURL==="string"&&/^https:\/\//i.test(p.photoURL)?'<img src="'+esc(p.photoURL)+'" alt="" style="width:54px;height:54px;border-radius:17px;object-fit:cover">':'<div style="width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:#d9eadf;color:#176b55;font-size:22px;font-weight:800">'+esc((p.name||"7").trim().charAt(0)||"7")+'</div>';return '<article style="display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #dce9e5;border-radius:17px;background:#fff">'+photo+'<div><b style="color:#173334">'+esc(p.name||"7STARBOYS সদস্য")+'</b>'+(p.bio?'<p style="margin:5px 0 0;color:#637a78;font-size:13px">'+esc(p.bio)+'</p>':'<p style="margin:5px 0 0;color:#637a78;font-size:13px">7STARBOYS সদস্য</p>')+'</div></article>'}).join("");
+}catch(e){console.error("Member directory:",e);status.textContent="সদস্য তালিকা লোড করা যায়নি। Firebase Rules প্রকাশ করা হয়েছে কি না যাচাই করো।"}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
