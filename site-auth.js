@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const config = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
@@ -14,7 +14,7 @@ const auth = getAuth(app);
 const page = location.pathname.split("/").pop() || "index.html";
 const isAuthPage = page === "login.html" || page === "register.html";
 
-auth.authStateReady().then(() => onAuthStateChanged(auth, user => {
+auth.authStateReady().then(() => onAuthStateChanged(auth, async user => {
     if (!isAuthPage && !user) {
       location.replace("./login.html");
       return;
@@ -24,7 +24,11 @@ auth.authStateReady().then(() => onAuthStateChanged(auth, user => {
       return;
     }
     if (user) {
-      const name = user.displayName || (user.email?.toLowerCase() === "sksagorvaibd907@gmail.com" ? "Sk Sagor" : "7STARBOYS সদস্য");
+      let name = user.displayName || (user.email?.toLowerCase() === "sksagorvaibd907@gmail.com" ? "Sk Sagor" : "7STARBOYS সদস্য");
+      if (!user.displayName && user.email?.toLowerCase() === "sksagorvaibd907@gmail.com") {
+        try { await updateProfile(user, { displayName: "Sk Sagor" }); name = user.displayName || "Sk Sagor"; }
+        catch (error) { console.warn("Could not save member display name:", error); }
+      }
       const nameNode = document.getElementById("member-name");
       const emailNode = document.getElementById("member-email");
       const avatarNode = document.getElementById("member-avatar");
