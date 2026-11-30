@@ -1,10 +1,92 @@
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const cfg={apiKey:"AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",authDomain:"starboys-7539f.firebaseapp.com",projectId:"starboys-7539f",storageBucket:"starboys-7539f.firebasestorage.app",messagingSenderId:"542462403066",appId:"1:542462403066:web:a6e204f3402b72cdecc443"};
-const auth=getAuth(initializeApp(cfg)),API="https://us-central1-starboys-7539f.cloudfunctions.net/communityApi",status=document.getElementById("admin-status"),list=document.getElementById("admin-list");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const userReady=new Promise(resolve=>{const stop=onAuthStateChanged(auth,u=>{stop();resolve(u);});});
-async function request(action,extra={}){const user=await userReady;if(!user){location.href="login.html";throw new Error("প্রথমে অ্যাডমিন অ্যাকাউন্টে লগইন করো।");}const token=await user.getIdToken(true),r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...extra})}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"অনুরোধ ব্যর্থ");return d;}
-async function load(){try{const data=await request("admin-list",{status:"pending"});status.textContent="অপেক্ষমাণ আবেদন: "+data.items.length;list.innerHTML=data.items.length?data.items.map(x=>'<article class="feature-panel" style="margin:14px 0"><h2>'+esc(x.title)+'</h2><p><b>ধরন:</b> '+esc(x.type)+'</p><p>'+esc(x.details)+'</p>'+(x.donor?'<p><b>রক্তের গ্রুপ:</b> '+esc(x.donor.bloodGroup)+' · <b>জেলা:</b> '+esc(x.donor.district)+' · <b>ফোন:</b> '+esc(x.donor.phone)+'</p>':'')+'<p><b>ইমেইল:</b> '+esc(x.email||"নেই")+'</p><button class="feature-button" data-id="'+esc(x.id)+'" data-status="approved">অনুমোদন</button> <button class="feature-button" data-id="'+esc(x.id)+'" data-status="rejected" style="background:#9c4938">প্রত্যাখ্যান</button></article>').join(""):"<div class=\"feature-panel\">এখন কোনো অপেক্ষমাণ আবেদন নেই।</div>";}catch(e){status.textContent=e.message;}}
-list.addEventListener("click",async e=>{const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;try{await request("admin-review",{id:b.dataset.id,status:b.dataset.status});await load();}catch(err){status.textContent=err.message;b.disabled=false;}});
-load();
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, query, where, limit, getDocs, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const cfg = {
+  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
+  authDomain: "starboys-7539f.firebaseapp.com",
+  projectId: "starboys-7539f",
+  storageBucket: "starboys-7539f.firebasestorage.app",
+  messagingSenderId: "542462403066",
+  appId: "1:542462403066:web:a6e204f3402b72cdecc443"
+};
+const app = initializeApp(cfg);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const status = document.getElementById("admin-status");
+const list = document.getElementById("admin-list");
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[c]));
+let currentUser = null;
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user) {
+    status.textContent = "প্রথমে অ্যাডমিন অ্যাকাউন্টে লগইন করো।";
+    location.href = "login.html";
+    return;
+  }
+  try {
+    const adminDoc = await getDoc(doc(db, "admins", user.uid));
+    if (!adminDoc.exists()) {
+      status.textContent = "এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।";
+      list.replaceChildren();
+      return;
+    }
+    await load();
+  } catch (error) {
+    status.textContent = error.code === "permission-denied"
+      ? "অ্যাডমিন অনুমতি যাচাই করা যায়নি। Firestore Rules পরীক্ষা করো।"
+      : "আবেদন লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করো।";
+  }
+});
+
+async function load() {
+  status.textContent = "আবেদন লোড হচ্ছে…";
+  try {
+    const q = query(collection(db, "communitySubmissions"), where("status", "==", "pending"), limit(100));
+    const snap = await getDocs(q);
+    status.textContent = "অপেক্ষমাণ আবেদন: " + snap.size;
+    if (snap.empty) {
+      list.innerHTML = '<div class="feature-panel">এখন কোনো অপেক্ষমাণ আবেদন নেই।</div>';
+      return;
+    }
+    list.innerHTML = snap.docs.map(item => {
+      const x = item.data();
+      const donor = x.donor ? '<p><b>রক্তের গ্রুপ:</b> ' + esc(x.donor.bloodGroup) +
+        ' · <b>জেলা:</b> ' + esc(x.donor.district) +
+        ' · <b>ফোন:</b> ' + esc(x.donor.phone) + '</p>' : "";
+      return '<article class="feature-panel" style="margin:14px 0">' +
+        '<h2>' + esc(x.title) + '</h2><p><b>ধরন:</b> ' + esc(x.type) + '</p>' +
+        '<p>' + esc(x.details) + '</p>' + donor +
+        '<p><b>ইমেইল:</b> ' + esc(x.email || "নেই") + '</p>' +
+        '<button class="feature-button" data-id="' + esc(item.id) + '" data-status="approved">অনুমোদন</button> ' +
+        '<button class="feature-button" data-id="' + esc(item.id) + '" data-status="rejected" style="background:#9c4938">প্রত্যাখ্যান</button></article>';
+    }).join("");
+  } catch (error) {
+    status.textContent = error.code === "permission-denied"
+      ? "আবেদন দেখার অনুমতি নেই। Firestore Rules Publish হয়েছে কি না যাচাই করো।"
+      : "আবেদন লোড করা যায়নি। আবার চেষ্টা করো।";
+  }
+}
+
+list.addEventListener("click", async event => {
+  const button = event.target.closest("button[data-id]");
+  if (!button || !currentUser) return;
+  button.disabled = true;
+  try {
+    await updateDoc(doc(db, "communitySubmissions", button.dataset.id), {
+      status: button.dataset.status,
+      reviewNote: "",
+      reviewedBy: currentUser.uid,
+      reviewedAt: serverTimestamp()
+    });
+    await load();
+  } catch (error) {
+    status.textContent = error.code === "permission-denied"
+      ? "অনুমতি নেই। অ্যাডমিন Rules যাচাই করো।"
+      : "আবেদনের অবস্থা বদলানো যায়নি।";
+    button.disabled = false;
+  }
+});
