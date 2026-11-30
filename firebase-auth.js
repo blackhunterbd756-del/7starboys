@@ -1,7 +1,7 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
+  apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
   authDomain: "starboys-7539f.firebaseapp.com",
   projectId: "starboys-7539f",
   storageBucket: "starboys-7539f.firebasestorage.app",
@@ -9,7 +9,7 @@ const firebaseConfig = {
   appId: "1:542462403066:web:a6e204f3402b72cdecc443",
   measurementId: "G-RES9E2QY2N"
 };
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const form = document.getElementById("demo-form");
 if (form) form.addEventListener("submit", async (event) => {
