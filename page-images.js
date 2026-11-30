@@ -138,6 +138,28 @@ add();addInner();const observer=new MutationObserver(()=>{add();addInner()});obs
   html[data-theme="dark"] .dash-note.dark{background:#0b0811!important;color:#fff!important}
   html[data-theme="dark"] .tile-detail-close{background:#3a3047!important;color:#fff!important}
   html[data-theme="dark"] footer,html[data-theme="dark"] .footer{color:#aaa0b4!important;border-color:#393044!important}
+  /* Contrast repair: many older pages use fixed light-theme text colours. */
+  html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,b,em,dt,dd,legend,figcaption,summary,blockquote,.muted,.eyebrow,.subtitle,.description,.hint,.help,.meta,.section-head,.user-copy,.sub-details,.sub-date,.tile p,.dash-card p,.dash-user p,.card p,.panel p,.stat span,.footer){
+    color:#eee8f5!important;
+  }
+  html[data-theme="dark"] body :is(a:not(.btn):not(.pill):not(.primary),.link,.nav a,.nav-item){
+    color:#d8c5f3!important;
+  }
+  html[data-theme="dark"] body :is(.tile,.panel,.stat,.dash-card,.dash-user,.dash-note:not(.dark),.sub-card,.sub-empty,.card,.note,.tile-detail,.feature-panel,.formbox,.info,.item,.comment,.chat-member,.story,.daily-link,.join,.details,.grid .card){
+    background-color:#211b2b!important;color:#eee8f5!important;border-color:#40354e!important;
+  }
+  html[data-theme="dark"] body :is(.tile p,.panel p,.dash-card p,.dash-user p,.card p,.stat span,.section-head p,.tile-detail p,.daily-link small,.footer,.muted){
+    color:#c9c0d2!important;
+  }
+  html[data-theme="dark"] body :is(input,textarea,select,.field){
+    background:#17121f!important;color:#f7f2fc!important;border-color:#514260!important;
+  }
+  html[data-theme="dark"] body :is(input,textarea,select,.field)::placeholder{color:#aaa0b5!important}
+  html[data-theme="dark"] body :is(table th,table td){border-color:#40354e!important;color:#eee8f5!important}
+  html[data-theme="dark"] body :is(.notice,.alert,.message,.empty-state){background:#292238!important;color:#eee8f5!important;border-color:#514260!important}
+  html[data-theme="dark"] body :is(.hero,.page-hero,.dash-welcome,.welcome,.visual,.club-hero,.scene,.profile-cover,.mission){
+    color:#fff!important;
+  }
   #sevenstar-theme-toggle{position:fixed;z-index:10000;right:15px;bottom:18px;border:1px solid #a98acb;border-radius:999px;padding:11px 16px;background:#211b2b;color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 8px 28px #0004;cursor:pointer;touch-action:manipulation}
   html[data-theme="dark"] #sevenstar-theme-toggle{background:#f2d49a;color:#211729;border-color:#f2d49a}
   @media(max-width:760px){#sevenstar-theme-toggle{bottom:88px;right:12px;padding:10px 13px}}
