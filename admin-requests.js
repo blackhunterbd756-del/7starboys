@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, query, where, limit, getDocs, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, collection, query, where, limit, getDocs, updateDoc, serverTimestamp, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const cfg = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
@@ -76,12 +76,20 @@ list.addEventListener("click", async event => {
   if (!button || !currentUser) return;
   button.disabled = true;
   try {
+    const original = await getDoc(doc(db, "communitySubmissions", button.dataset.id));
+    const originalData = original.data();
     await updateDoc(doc(db, "communitySubmissions", button.dataset.id), {
       status: button.dataset.status,
       reviewNote: "",
       reviewedBy: currentUser.uid,
       reviewedAt: serverTimestamp()
     });
+    if (originalData?.type === "admin-announcement") {
+      const publicRef = doc(db, "announcements", button.dataset.id);
+      if (button.dataset.status === "approved") {
+        await setDoc(publicRef, { title: originalData.title, details: originalData.details, publishedAt: serverTimestamp() });
+      } else { await deleteDoc(publicRef); }
+    }
     await load();
   } catch (error) {
     status.textContent = error.code === "permission-denied"
