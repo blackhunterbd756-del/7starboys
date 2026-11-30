@@ -26,4 +26,4 @@ jobs:
       - name: Install function dependencies
         run: npm install --prefix functions
       - name: Deploy Cloud Functions
-        run: firebase deploy --only functions --project starboys-7539f --non-interactive
+        run: firebase deploy --only functions:communityApi --project starboys-7539f --non-interactive
