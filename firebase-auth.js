@@ -31,7 +31,7 @@ if (form) form.addEventListener("submit", async (event) => {
       await signInWithEmailAndPassword(auth, email, password);
       if (message) message.innerHTML = '<div class="notice">লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে…</div>';
     }
-    setTimeout(() => { location.href = "member.html"; }, 900);
+    setTimeout(() => { window.location.replace(new URL("./member.html", window.location.href).href); }, 500);
   } catch (error) {
     const messages = {
       "auth/invalid-email": "সঠিক ইমেইল ঠিকানা লিখো।",
