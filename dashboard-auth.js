@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs",
   authDomain: "starboys-7539f.firebaseapp.com",
@@ -10,15 +10,21 @@ const firebaseConfig = {
   measurementId: "G-RES9E2QY2N"
 };
 const auth = getAuth(initializeApp(firebaseConfig));
-onAuthStateChanged(auth, user => {
-  if (!user) { location.replace("./login.html"); return; }
-  const name = user.displayName || "7STARBOYS সদস্য";
-  const nameNode = document.getElementById("member-name");
+setPersistence(auth, browserLocalPersistence).then(() => {
+  onAuthStateChanged(auth, user => {
+    if (!user) { location.replace("./login.html"); return; }
+    const name = user.displayName || "7STARBOYS সদস্য";
+    const nameNode = document.getElementById("member-name");
+    const emailNode = document.getElementById("member-email");
+    const avatarNode = document.getElementById("member-avatar");
+    if (nameNode) nameNode.textContent = name;
+    if (emailNode) emailNode.textContent = user.email || "";
+    if (avatarNode) avatarNode.textContent = (name.trim()[0] || "7").toUpperCase();
+  });
+}).catch(error => {
   const emailNode = document.getElementById("member-email");
-  const avatarNode = document.getElementById("member-avatar");
-  if (nameNode) nameNode.textContent = name;
-  if (emailNode) emailNode.textContent = user.email || "";
-  if (avatarNode) avatarNode.textContent = (name.trim()[0] || "7").toUpperCase();
+  if (emailNode) emailNode.textContent = "লগইন সেশন যাচাই করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার লোড করো।";
+  console.error("Firebase persistence error:", error);
 });
 document.getElementById("member-logout")?.addEventListener("click", async () => {
   const button = document.getElementById("member-logout");
