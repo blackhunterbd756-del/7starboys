@@ -42,6 +42,7 @@ if (form) form.addEventListener("submit", async (event) => {
       "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
       "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করো।",
       "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।",
+      "auth/unauthorized-domain": "এই ওয়েবসাইটটি Firebase-এ অনুমোদিত নয়। Firebase Authentication-এর Authorized domains-এ blackhunterbd756-del.github.io যোগ করতে হবে.",
       "auth/operation-not-allowed": "Firebase Console-এ Email/Password sign-in চালু করতে হবে।"
     };
     if (message) message.innerHTML = '<div class="notice" role="alert">' + (messages[error.code] || "কাজটি সম্পন্ন হয়নি: " + error.message) + '</div>';
