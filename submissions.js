@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, query, where, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, query, where, limit, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const config = {
   apiKey: "AIzaSyCHveS2kKQztiMAPPhXryVNFrElEvehFs4",
@@ -62,9 +62,29 @@ async function showSubmissions() {
 
     const docs = snap.docs
       .map(item => ({ id: item.id, ...item.data() }))
-      
       .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
       .slice(0, 100);
+
+    // Public profile only: never show email or account UID.
+    const uids = [...new Set(docs.map(item => item.uid).filter(Boolean))];
+    const pairs = await Promise.all(uids.map(async uid => {
+      try {
+        const profile = await getDoc(doc(db, "publicProfiles", uid));
+        return [uid, profile.exists() ? profile.data() : {}];
+      } catch (error) {
+        console.warn("Submitter profile unavailable:", error);
+        return [uid, {}];
+      }
+    }));
+    const profiles = Object.fromEntries(pairs);
+    const authorMarkup = item => {
+      const p = profiles[item.uid] || {};
+      const name = p.name || "7STARBOYS সদস্য";
+      const photo = typeof p.photoURL === "string" && p.photoURL.startsWith("https://")
+        ? '<img src="' + esc(p.photoURL) + '" alt="" loading="lazy" style="width:38px;height:38px;border-radius:50%;object-fit:cover">'
+        : '<span style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#dceee5;color:#176b55;font-weight:800">' + esc(name.trim().charAt(0) || "7") + '</span>';
+      return '<div style="display:flex;align-items:center;gap:9px;margin:10px 0 14px">' + photo + '<span style="font-size:14px;color:#31564c;font-weight:700">' + esc(name) + '</span></div>';
+    };
 
     if (!docs.length) {
       status.textContent = "এখনো কোনো প্রকাশিত তথ্য নেই।";
@@ -78,7 +98,7 @@ async function showSubmissions() {
         const d = item.donor, phone = String(d.phone || "");
         return '<article class="sub-card blood-card" data-submission-type="' + esc(item.type || "humanity-blood") + '"><div class="sub-card-top"><span class="sub-type">🩸 রক্তদাতা নেটওয়ার্ক</span><span class="sub-date">' +
           (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleDateString("bn-BD")) : "") +
-          '</span></div><h2>' + esc(d.donorName || "স্বেচ্ছাসেবী রক্তদাতা") + '</h2><p><b>রক্তের গ্রুপ:</b> ' +
+          '</span></div>' + authorMarkup(item) + '<h2>' + esc(d.donorName || "স্বেচ্ছাসেবী রক্তদাতা") + '</h2><p><b>রক্তের গ্রুপ:</b> ' +
           esc(d.bloodGroup) + '　<b>জেলা:</b> ' + esc(d.district) + '</p>' +
           (d.lastDonation ? '<p><b>সর্বশেষ দান:</b> ' + esc(d.lastDonation) + '</p>' : '') +
           '<a class="blood-call" href="tel:' + esc(phone) + '">☎ ফোন করে যোগাযোগ: ' + esc(phone) + '</a>' +
@@ -86,7 +106,7 @@ async function showSubmissions() {
       }
       return '<article class="sub-card" data-submission-type="' + esc(item.type || "") + '"><div class="sub-card-top"><span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") +
         '</span><span class="sub-date">' + (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleString("bn-BD")) : "তারিখ পাওয়া যায়নি") +
-        '</span></div><h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) +
+        '</span></div>' + authorMarkup(item) + '<h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) +
         '</h2><div class="sub-details">' + esc(item.details) + '</div></article>';
     }).join("");
   } catch (error) {
