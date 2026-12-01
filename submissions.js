@@ -110,7 +110,7 @@ async function showSubmissions() {
       return '<article class="sub-card" data-submission-type="' + esc(item.type || "") + '"><div class="sub-card-top"><span class="sub-type">' + esc(names[item.type] || "কমিউনিটি জমা") +
         '</span><span class="sub-date">' + (item.createdAt?.toDate ? esc(item.createdAt.toDate().toLocaleString("bn-BD")) : "তারিখ পাওয়া যায়নি") +
         '</span></div>' + authorMarkup(item) + '<h2>' + esc(String(item.title || "").replace("সবাই মিলে মিসে থাকি", "সবাই মিলে মিশে থাকি")) +
-        '</h2><div class="sub-details">' + esc(item.details) + '</div></article>';
+        '</h2>' + cleanDetails(item.details) + '</article>';
     }).join("");
   } catch (error) {
     console.error("Submissions load failed:", error);
