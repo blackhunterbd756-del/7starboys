@@ -138,6 +138,11 @@ add();addInner();const observer=new MutationObserver(()=>{add();addInner()});obs
   html[data-theme="dark"] .dash-note.dark{background:#0b0811!important;color:#fff!important}
   html[data-theme="dark"] .tile-detail-close{background:#3a3047!important;color:#fff!important}
   html[data-theme="dark"] footer,html[data-theme="dark"] .footer{color:#aaa0b4!important;border-color:#393044!important}
+  /* Homepage notice board: repair cream card contrast in dark mode */
+  html[data-theme="dark"] #announcement-board{background:#211b2b!important;color:#f3f0f8!important;border-color:#514260!important}
+  html[data-theme="dark"] #announcement-board .eyebrow,html[data-theme="dark"] #announcement-board h2,html[data-theme="dark"] #announcement-board p,html[data-theme="dark"] #announcement-board #announcement-list,html[data-theme="dark"] #announcement-board #announcement-list *{color:#f3f0f8!important}
+  html[data-theme="dark"] #announcement-board #announcement-list>*{background:#30263e!important;color:#f3f0f8!important;border-color:#514260!important}
+  html[data-theme="dark"] #announcement-board #announcement-list p,html[data-theme="dark"] #announcement-board #announcement-list small,html[data-theme="dark"] #announcement-board #announcement-list span{color:#d8cfe5!important}
   /* Contrast repair: many older pages use fixed light-theme text colours. */
   html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,b,em,dt,dd,legend,figcaption,summary,blockquote,.muted,.eyebrow,.subtitle,.description,.hint,.help,.meta,.section-head,.user-copy,.sub-details,.sub-date,.tile p,.dash-card p,.dash-user p,.card p,.panel p,.stat span,.footer){
     color:#eee8f5!important;
