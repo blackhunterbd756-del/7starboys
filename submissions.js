@@ -49,6 +49,9 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[char]));
 
+
+function cleanDetails(value){const raw=String(value??"").trim();if(!raw)return "";const labels={title:"শিরোনাম",problem:"সমস্যা",benefit:"উপকার",plan:"পরিকল্পনা",details:"বিস্তারিত",district:"জেলা",area:"এলাকা",contact:"যোগাযোগ"};const lines=raw.split(/\n|\r/).map(x=>x.trim()).filter(Boolean);const rows=[];for(const line of lines){const m=line.match(/^([a-zA-Z_ -]+)\s*:\s*(.*)$/);if(m){const key=m[1].trim().toLowerCase();if(key==="title")continue;rows.push([labels[key]||m[1].trim(),m[2]]);}else rows.push(["",line]);}return '<div class="sub-details-clean">'+rows.map(([l,v])=>'<p>'+(l?'<b>'+esc(l)+': </b>':'')+esc(v)+'</p>').join("")+'</div>';}
+
 async function showSubmissions() {
   try {
     status.textContent = "প্রকাশিত তথ্য লোড হচ্ছে…";
