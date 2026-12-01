@@ -18,6 +18,8 @@ const list = document.getElementById("admin-list");
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[c]));
+
+function cleanDetails(value){const raw=String(value??"").trim();if(!raw)return "<p>বিস্তারিত নেই</p>";const labels={title:"শিরোনাম",problem:"সমস্যা",benefit:"উপকার",plan:"পরিকল্পনা",details:"বিস্তারিত",district:"জেলা",area:"এলাকা",contact:"যোগাযোগ"};return raw.split(/\n|\r/).map(v=>v.trim()).filter(Boolean).map(line=>{const m=line.match(/^([a-zA-Z_ -]+)\s*:\s*(.*)$/);if(m){const k=m[1].trim().toLowerCase();if(k==="title")return "";return "<p>"+(labels[k]?("<b>"+labels[k]+": </b>"):"")+esc(m[2])+"</p>";}return "<p>"+esc(line)+"</p>";}).filter(Boolean).join("");}
 let currentUser = null;
 
 onAuthStateChanged(auth, async user => {
@@ -59,7 +61,7 @@ async function load() {
         ' · <b>ফোন:</b> ' + esc(x.donor.phone) + '</p>' : "";
       return '<article class="feature-panel" data-submission-type="' + esc(x.type || '') + '" style="margin:14px 0">' +
         '<h2>' + esc(x.title) + '</h2><p><b>ধরন:</b> ' + esc(x.type) + '</p>' +
-        '<p>' + esc(x.details) + '</p>' + donor +
+        cleanDetails(x.details) + donor +
         '<p><b>ইমেইল:</b> ' + esc(x.email || "নেই") + '</p>' +
         '<button class="feature-button" data-id="' + esc(item.id) + '" data-status="approved">অনুমোদন</button> ' +
         '<button class="feature-button" data-id="' + esc(item.id) + '" data-status="rejected" style="background:#9c4938">প্রত্যাখ্যান</button></article>';
