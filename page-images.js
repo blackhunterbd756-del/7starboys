@@ -143,6 +143,12 @@ add();addInner();const observer=new MutationObserver(()=>{add();addInner()});obs
   html[data-theme="dark"] #announcement-board .eyebrow,html[data-theme="dark"] #announcement-board h2,html[data-theme="dark"] #announcement-board p,html[data-theme="dark"] #announcement-board #announcement-list,html[data-theme="dark"] #announcement-board #announcement-list *{color:#f3f0f8!important}
   html[data-theme="dark"] #announcement-board #announcement-list>*{background:#30263e!important;color:#f3f0f8!important;border-color:#514260!important}
   html[data-theme="dark"] #announcement-board #announcement-list p,html[data-theme="dark"] #announcement-board #announcement-list small,html[data-theme="dark"] #announcement-board #announcement-list span{color:#d8cfe5!important}
+  /* Public member directory inline-style contrast repair */
+  html[data-theme="dark"] #public-member-directory>div{background:#211b2b!important;color:#eee8f5!important}
+  html[data-theme="dark"] #public-member-directory h2,html[data-theme="dark"] #public-member-directory p,html[data-theme="dark"] #public-member-directory b,html[data-theme="dark"] #public-member-directory small{color:#eee8f5!important}
+  html[data-theme="dark"] #public-member-directory a{background:#30263e!important;border-color:#514260!important;color:#eee8f5!important}
+  html[data-theme="dark"] #public-member-directory a p,html[data-theme="dark"] #public-member-directory a small,html[data-theme="dark"] #public-member-directory a b{color:#e5d9f2!important}
+  html[data-theme="dark"] #public-member-directory a div[style*="background:#d9eadf"]{background:#254638!important;color:#d5f58a!important}
   /* Contrast repair: many older pages use fixed light-theme text colours. */
   html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,b,em,dt,dd,legend,figcaption,summary,blockquote,.muted,.eyebrow,.subtitle,.description,.hint,.help,.meta,.section-head,.user-copy,.sub-details,.sub-date,.tile p,.dash-card p,.dash-user p,.card p,.panel p,.stat span,.footer){
     color:#eee8f5!important;
