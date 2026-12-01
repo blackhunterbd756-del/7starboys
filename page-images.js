@@ -182,6 +182,14 @@ add();addInner();const observer=new MutationObserver(()=>{add();addInner()});obs
   html[data-theme="dark"] body :is(.hero,.page-hero,.dash-welcome,.welcome,.visual,.club-hero,.scene,.profile-cover,.mission){
     color:#fff!important;
   }
+
+  /* Cross-page dark contrast repair for dynamically rendered and legacy cards */
+  html[data-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="item"],[class*="submission"],[class*="notice"],[class*="list"]){color:#f3f0f8!important}
+  html[data-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="item"],[class*="submission"],[class*="notice"]):not([class*="photo"]):not([class*="hero"]){background-color:#211b2b!important;border-color:#40354e!important}
+  html[data-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="tile"],[class*="box"],[class*="item"],[class*="submission"],[class*="notice"]) :is(h1,h2,h3,h4,p,span,b,strong,small,label,li,a){color:#eee8f5!important}
+  html[data-theme="dark"] body :is(.sub-details-clean,.sub-details-clean p){color:#eee8f5!important}
+  html[data-theme="dark"] body [id*="directory"] [style*="background"]{background:#211b2b!important;color:#eee8f5!important;border-color:#40354e!important}
+  html[data-theme="dark"] body [id*="directory"] [style*="background"] *{color:#eee8f5!important}
   #sevenstar-theme-toggle{position:fixed;z-index:10000;right:15px;bottom:18px;border:1px solid #a98acb;border-radius:999px;padding:11px 16px;background:#211b2b;color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 8px 28px #0004;cursor:pointer;touch-action:manipulation}
   html[data-theme="dark"] #sevenstar-theme-toggle{background:#f2d49a;color:#211729;border-color:#f2d49a}
   @media(max-width:760px){#sevenstar-theme-toggle{bottom:88px;right:12px;padding:10px 13px}}
